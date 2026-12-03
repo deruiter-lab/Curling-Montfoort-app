@@ -218,6 +218,18 @@ details[open] summary::after{content:"－"}
 .cases li span{color:var(--mute);font-size:14px}
 #v-regels .card{margin-bottom:12px}
 
+/* inhoudsbalk: 5 stappen naast elkaar, altijd op schermbreedte */
+.rhead{padding:8px max(4vw,14px)}
+.toc.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;flex-wrap:initial;padding:0}
+.toc.steps a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:58px;padding:6px 2px 5px;border-radius:12px;font-size:12.5px;line-height:1.15;text-align:center;box-shadow:0 3px 0 var(--btn-line)}
+.toc.steps a i{width:26px;height:26px;font-size:14px}
+.toc.steps a span{display:block;white-space:normal}
+.toc.steps a.cur{background:var(--btn-line);color:light-dark(#fff,#06102c)}
+.toc.steps a.cur i{background:var(--red);color:#fff}
+@media(min-width:520px){.toc.steps a{font-size:14px}}
+.rule{scroll-margin-top:96px}
+#v-regels .rule{scroll-margin-top:100px}
+
 .welcome{display:grid;gap:12px;max-width:560px;margin:0 auto;position:relative;z-index:2;padding-top:18px;background:linear-gradient(to bottom,transparent,var(--bg) 18px)}
 .welcome h2{text-align:center}
 .choice{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:18px;border:2px solid var(--line);background:var(--card);min-height:96px}
@@ -372,9 +384,8 @@ body.on-start main{padding-bottom:6px}
 
   <section id="v-regels">
     <div class="rhead">
-      <h2>Complete spelregels</h2>
-      <div class="toc" role="navigation" aria-label="Onderdelen">
-        <a href="#r-veilig"><i>1</i>Veilig</a><a href="#r-werpen"><i>2</i>Werpen</a><a href="#r-volgorde"><i>3</i>Wie begint</a><a href="#r-telling"><i>4</i>Telling</a><a href="#r-tijd"><i>5</i>Tijd</a>
+      <div class="toc steps" role="navigation" aria-label="Onderdelen">
+        <a href="#r-veilig" data-s="r-veilig"><i>1</i><span>Veilig</span></a><a href="#r-werpen" data-s="r-werpen"><i>2</i><span>Werpen</span></a><a href="#r-volgorde" data-s="r-volgorde"><i>3</i><span>Wie begint</span></a><a href="#r-telling" data-s="r-telling"><i>4</i><span>Telling</span></a><a href="#r-tijd" data-s="r-tijd"><i>5</i><span>Tijd</span></a>
       </div>
     </div>
 
@@ -1326,6 +1337,11 @@ document.getElementById('th-play').onclick = () => {
   const box = document.querySelector('.throws');
   box.classList.remove('play'); void box.offsetWidth; box.classList.add('play');
 };
+
+// inhoudsbalk: markeer het onderdeel dat in beeld is
+{ const links = [...document.querySelectorAll('.toc.steps a')], secs = links.map(a => document.getElementById(a.dataset.s));
+  const mark = () => { let cur = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < 140) cur = s; links.forEach(a => a.classList.toggle('cur', a.dataset.s === cur.id)); };
+  window.addEventListener('scroll', () => requestAnimationFrame(mark), { passive: true }); mark(); }
 
 // werp-animaties starten vanzelf zodra ze in beeld komen
 { const tb = document.querySelector('.throws'); let done = false;

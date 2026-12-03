@@ -90,3 +90,15 @@ details[open] summary::after{content:"－"}
 .cases li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:baseline;background:var(--soft);border-radius:10px;padding:9px 12px;font-size:15px}
 .cases li span{color:var(--mute);font-size:14px}
 #v-regels .card{margin-bottom:12px}
+
+/* inhoudsbalk: 5 stappen naast elkaar, altijd op schermbreedte */
+.rhead{padding:8px max(4vw,14px)}
+.toc.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;overflow:visible;flex-wrap:initial;padding:0}
+.toc.steps a{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:3px;min-height:58px;padding:6px 2px 5px;border-radius:12px;font-size:12.5px;line-height:1.15;text-align:center;box-shadow:0 3px 0 var(--btn-line)}
+.toc.steps a i{width:26px;height:26px;font-size:14px}
+.toc.steps a span{display:block;white-space:normal}
+.toc.steps a.cur{background:var(--btn-line);color:light-dark(#fff,#06102c)}
+.toc.steps a.cur i{background:var(--red);color:#fff}
+@media(min-width:520px){.toc.steps a{font-size:14px}}
+.rule{scroll-margin-top:96px}
+#v-regels .rule{scroll-margin-top:100px}
