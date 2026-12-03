@@ -1,0 +1,64 @@
+.hero p{margin:0 0 10px}
+.safety{background:light-dark(#FDE8E9,#3a1013);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.toc a{background:var(--soft);color:var(--ink);text-decoration:none;border-radius:20px;padding:8px 14px;font-weight:600;font-size:15px}
+.scn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:14px 0 8px}
+.scn button{font-size:24px;padding:0}
+.sc-title{font-weight:700;text-align:center;line-height:1.25}
+.sc-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.sc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sc-dots i.on{background:var(--red)}
+.ice{background:linear-gradient(180deg,#EEF4FB,#DCE8F5);border-radius:14px;overflow:hidden;touch-action:none}
+svg.hs{display:block;width:100%;max-height:min(60vh,480px)}
+svg.hs .lbl{font:700 9px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg.hs .out{opacity:.35}
+svg.hs .drag{cursor:grab}
+.result{min-height:52px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:17px}
+.result b.g{color:light-dark(#9a7300,#F2B705)}.result b.r{color:var(--red)}
+ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
+.throws{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.throws figure{margin:0;background:var(--soft);border-radius:12px;padding:10px}
+.throws figcaption{font-size:15px;margin-top:4px}
+.th{width:100%;height:auto;display:block}
+.iceline{stroke:var(--accent);stroke-width:3}
+.st{transform:translate(40px,55px)}
+.x{stroke:var(--red);stroke-width:5;stroke-linecap:round;opacity:0}
+.play .st.good{animation:slide 2.2s ease-out forwards}
+.play .st.bad{animation:roll 2.2s ease-in forwards}
+.play .x{animation:xin .3s 2s forwards}
+@keyframes slide{to{transform:translate(250px,55px)}}
+@keyframes roll{40%{transform:translate(130px,55px) rotate(0)}75%{transform:translate(168px,44px) rotate(70deg)}100%{transform:translate(185px,40px) rotate(90deg)}}
+@keyframes xin{to{opacity:1}}
+.order{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.o{width:32px;height:32px;font-size:14px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid #6b7186;color:#1b1f2e}
+.o.g{background:var(--yel)}.o.r{background:var(--red);color:#fff}
+.o.last{outline:3px solid var(--accent);outline-offset:2px}
+.starts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:10px}
+.starts div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.starts b{display:block;margin-bottom:2px}.starts span{font-size:15px}
+table.pen td,table.pen th{white-space:normal}
+#v-regels .card{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .x{animation-duration:.01s;animation-delay:0s}}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;font-size:18px}
+details[open] summary::after{content:"－"}
+
+.qc.sc{padding:12px}
+.qc.sc .sc-title{min-height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.qc.sc .result{font-size:15px;height:132px;overflow:hidden;margin-top:8px}
+.qc.sc .sc-title{height:52px}
+#sccards{overscroll-behavior-x:contain}
+.ice.nodrag{touch-action:none}
+.ice{touch-action:manipulation}
+
+.tv-top{transform:translate(28px,55px)}
+.tv-band{opacity:0;transform:translate(120px,55px)}
+.play .tv-top{animation:tvtop 2.8s ease-out forwards}
+.play .tv-band{animation:tvband 2.8s linear forwards}
+.play .tv-stripes{animation:tvroll .35s linear 1.3s 3}
+.play .x2{animation:xin .3s 2.6s forwards}
+@keyframes tvtop{0%{transform:translate(28px,55px)}38%{transform:translate(120px,55px) scale(1,1);opacity:1}48%{transform:translate(126px,56px) scale(.55,1);opacity:0}100%{transform:translate(126px,56px) scale(.55,1);opacity:0}}
+@keyframes tvband{0%,44%{opacity:0;transform:translate(124px,56px) rotate(0)}52%{opacity:1;transform:translate(138px,57px) rotate(3deg);animation-timing-function:ease-out}88%,100%{opacity:1;transform:translate(258px,64px) rotate(9deg)}}
+@keyframes tvroll{from{transform:translateX(0)}to{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.play .tv-top,.play .tv-band,.play .x2{animation-duration:.01s;animation-delay:0s}.play .tv-stripes{animation:none}}

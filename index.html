@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curling Montfoort Toernooi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: helder en praktisch, als het papieren scoreformulier aan de baan, maar dan slim.
+   IDEA: het scorebord naast de curlingbaan: banen, stenen en het house.
+   PICTURE: de tool zelf: voorstel-kaarten, schema met grote tijden, stand.
+   COLOUR and TYPE: logo-navy dominant, wit, rood en blauw als baankleuren, steengeel; Russo One (blokletter als logo) + Barlow.
+   LAYOUT: navy kop met logo en tabbalk, één kolom tot 760px, kaarten die op telefoon stapelen. */
+:root{color-scheme:light dark;
+--navy:#001A5E;--red:#E41B23;--blue:#0A4A9E;--yel:#F2B705;
+--bg:light-dark(#F3F5FA,#070D24);--card:light-dark(#FFFFFF,#101A3D);--ink:light-dark(#0B1430,#EEF1F8);
+--mute:light-dark(#5A6382,#A3ACC8);--line:light-dark(#DDE2EE,#24305A);--soft:light-dark(#E8ECF6,#18234C);
+--accent:light-dark(#0A4A9E,#7FA8F0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Russo One",Barlow,sans-serif;font-weight:400;letter-spacing:.2px}
+header{background:var(--navy);color:#fff;padding:14px max(4vw,14px) 0;position:relative;overflow:hidden}
+.top{color:inherit;text-decoration:none;display:flex;align-items:center;gap:14px;max-width:760px;margin:0 auto;position:relative;z-index:1}
+.top img{width:52px;height:62px;background:#fff;border-radius:10px;padding:3px;flex:none}
+.top h1{margin:0;font-size:clamp(22px,5vw,30px);line-height:1.05}
+.top p{margin:2px 0 0;color:#C9D3F0;font-size:14px}
+.house{position:absolute;right:-60px;top:-50px;width:220px;height:220px;opacity:.28;pointer-events:none}
+header.nonav{padding-bottom:16px}
+nav{display:flex;gap:4px;max-width:760px;margin:12px auto 0;position:relative;z-index:1;overflow-x:auto}
+nav a{flex:1 1 auto;text-align:center;color:#C9D3F0;text-decoration:none;padding:12px 6px;font-weight:600;font-size:15px;border-radius:10px 10px 0 0;min-height:44px;white-space:nowrap}
+nav a.on{background:var(--bg);color:var(--ink)}
+nav a span{display:inline-block;min-width:20px;font-size:12px;background:var(--red);color:#fff;border-radius:10px;padding:0 6px;margin-left:4px}
+main{max-width:760px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+h2{font-size:22px;margin:4px 0 12px;line-height:1.1}
+h3{font-size:17px;margin:0 0 8px}
+label.l{display:block;font-weight:600;margin:14px 0 6px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{flex:1 1 auto}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+:root[data-theme=dark] button.on{background:var(--accent);border-color:var(--accent);color:#06102c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.on{background:var(--accent);border-color:var(--accent);color:#06102c}}
+button.primary{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:disabled{opacity:.45;cursor:default}
+input,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
+textarea{width:100%;min-height:120px}
+.step{display:flex;align-items:center;gap:6px}.step input{width:84px;text-align:center;font-weight:700;font-size:20px}
+.step button{width:48px;font-size:22px;padding:0}
+.hint{color:var(--mute);font-size:14px;margin:6px 0 0}
+.dot{display:inline-block;width:12px;height:12px;border-radius:50%;vertical-align:-1px;margin-right:6px}
+.d-blauw{background:var(--blue)}.d-rood{background:var(--red)}
+.var{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px;background:var(--card)}
+.var.best{border-color:var(--red)}
+.var .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.badge{font-size:12px;font-weight:700;background:var(--red);color:#fff;border-radius:20px;padding:3px 10px;white-space:nowrap}
+.badge.alt{background:var(--soft);color:var(--ink)}
+.var .big{font-size:clamp(26px,6vw,34px);line-height:1.1;margin:8px 0 2px;color:var(--accent)}
+.facts{display:flex;flex-wrap:wrap;gap:4px 16px;color:var(--mute);font-size:15px;margin:6px 0 10px}
+.facts b{color:var(--ink)}
+.note{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:14px;margin:8px 0}
+.warn{background:light-dark(#FFF4D1,#3A2E05);border-radius:10px;padding:10px 12px;margin:10px 0}
+.team{display:grid;gap:8px}
+.team .tn{font-weight:700;font-size:17px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:var(--soft);border-radius:20px;padding:3px 10px;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
+.slot{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.slot:first-child{border-top:0}
+.time{font-family:"Russo One",sans-serif;font-size:22px;line-height:1;white-space:nowrap}
+.time small{display:block;font-family:Barlow,sans-serif;font-size:13px;color:var(--mute);margin-top:4px}
+.games{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.game{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.lane{font-size:13px;font-weight:700;padding:5px 12px;color:#fff}
+.lane.blauw{background:var(--blue)}.lane.rood{background:var(--red)}
+.side{display:grid;grid-template-columns:22px minmax(0,1fr) 72px;gap:10px;align-items:center;padding:8px 12px}
+.side+.side{border-top:1px dashed var(--line)}
+.stone{width:20px;height:20px;border-radius:50%;border:3px solid #6b7186;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.s-geel{background:var(--yel)}.s-rood{background:var(--red)}
+.side .nm{font-weight:600;line-height:1.25}
+.side .nm small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.side input{width:72px;text-align:center;font-size:20px;font-weight:700;padding:6px}
+.side.win .nm{color:var(--accent)}
+.phase{font-weight:700;font-size:14px;color:var(--mute);margin-bottom:6px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{padding:8px 6px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:left;white-space:normal;width:100%}
+td.pl{font-family:"Russo One",sans-serif;text-align:left}
+tr.top1 td.pl{color:var(--red)}
+.saldo{font-weight:700}
+.ok{color:light-dark(#11713a,#6fd69a);font-weight:700}
+.bad{color:var(--red);font-weight:700}
+.empty{color:var(--mute);text-align:center;padding:30px 10px}
+.final-list{list-style:none;padding:0;margin:0}
+.final-list li{display:flex;gap:12px;align-items:baseline;padding:8px 0;border-bottom:1px solid var(--line)}
+.final-list b{font-family:"Russo One",sans-serif;min-width:34px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+@media(max-width:600px){.slot{grid-template-columns:1fr;gap:6px}.time{font-size:20px}.time small{display:inline;margin-left:8px}
+ table{font-size:14px}th,td{padding:7px 4px}.hide-s{display:none}}
+@media(prefers-reduced-motion:no-preference){.var,.game{transition:border-color .2s}}
+.hero p{margin:0 0 10px}
+.safety{background:light-dark(#FDE8E9,#3a1013);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin:12px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.toc a{background:var(--soft);color:var(--ink);text-decoration:none;border-radius:20px;padding:8px 14px;font-weight:600;font-size:15px}
+.scn{display:grid;grid-template-columns:48px minmax(0,1fr) 48px;gap:8px;align-items:center;margin:14px 0 8px}
+.scn button{font-size:24px;padding:0}
+.sc-title{font-weight:700;text-align:center;line-height:1.25}
+.sc-dots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.sc-dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}.sc-dots i.on{background:var(--red)}
+.ice{background:linear-gradient(180deg,#EEF4FB,#DCE8F5);border-radius:14px;overflow:hidden;touch-action:none}
+svg.hs{display:block;width:100%;max-height:min(60vh,480px)}
+svg.hs .lbl{font:700 9px Barlow,sans-serif;text-anchor:middle;dominant-baseline:central}
+svg.hs .out{opacity:.35}
+svg.hs .drag{cursor:grab}
+.result{min-height:52px;margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:17px}
+.result b.g{color:light-dark(#9a7300,#F2B705)}.result b.r{color:var(--red)}
+ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
+.throws{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.throws figure{margin:0;background:var(--soft);border-radius:12px;padding:10px}
+.throws figcaption{font-size:15px;margin-top:4px}
+.th{width:100%;height:auto;display:block}
+.iceline{stroke:var(--accent);stroke-width:3}
+.st{transform:translate(40px,55px)}
+.x{stroke:var(--red);stroke-width:5;stroke-linecap:round;opacity:0}
+.play .st.good{animation:slide 2.2s ease-out forwards}
+.play .st.bad{animation:roll 2.2s ease-in forwards}
+.play .x{animation:xin .3s 2s forwards}
+@keyframes slide{to{transform:translate(250px,55px)}}
+@keyframes roll{40%{transform:translate(130px,55px) rotate(0)}75%{transform:translate(168px,44px) rotate(70deg)}100%{transform:translate(185px,40px) rotate(90deg)}}
+@keyframes xin{to{opacity:1}}
+.order{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
+.o{width:32px;height:32px;font-size:14px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid #6b7186;color:#1b1f2e}
+.o.g{background:var(--yel)}.o.r{background:var(--red);color:#fff}
+.o.last{outline:3px solid var(--accent);outline-offset:2px}
+.starts{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));margin-top:10px}
+.starts div{background:var(--soft);border-radius:12px;padding:10px 12px}
+.starts b{display:block;margin-bottom:2px}.starts span{font-size:15px}
+table.pen td,table.pen th{white-space:normal}
+#v-regels .card{scroll-margin-top:12px}
+@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .x{animation-duration:.01s;animation-delay:0s}}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
+summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";margin-left:auto;font-size:18px}
+details[open] summary::after{content:"－"}
+
+.qc.sc{padding:12px}
+.qc.sc .sc-title{min-height:44px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.qc.sc .result{font-size:15px;height:132px;overflow:hidden;margin-top:8px}
+.qc.sc .sc-title{height:52px}
+#sccards{overscroll-behavior-x:contain}
+.ice.nodrag{touch-action:none}
+.ice{touch-action:manipulation}
+
+.tv-top{transform:translate(28px,55px)}
+.tv-band{opacity:0;transform:translate(120px,55px)}
+.play .tv-top{animation:tvtop 2.8s ease-out forwards}
+.play .tv-band{animation:tvband 2.8s linear forwards}
+.play .tv-stripes{animation:tvroll .35s linear 1.3s 3}
+.play .x2{animation:xin .3s 2.6s forwards}
+@keyframes tvtop{0%{transform:translate(28px,55px)}38%{transform:translate(120px,55px) scale(1,1);opacity:1}48%{transform:translate(126px,56px) scale(.55,1);opacity:0}100%{transform:translate(126px,56px) scale(.55,1);opacity:0}}
+@keyframes tvband{0%,44%{opacity:0;transform:translate(124px,56px) rotate(0)}52%{opacity:1;transform:translate(138px,57px) rotate(3deg);animation-timing-function:ease-out}88%,100%{opacity:1;transform:translate(258px,64px) rotate(9deg)}}
+@keyframes tvroll{from{transform:translateX(0)}to{transform:translateX(12px)}}
+@media(prefers-reduced-motion:reduce){.play .tv-top,.play .tv-band,.play .x2{animation-duration:.01s;animation-delay:0s}.play .tv-stripes{animation:none}}
+
+.welcome{display:grid;gap:12px;max-width:560px;margin:0 auto;position:relative;z-index:2;padding-top:18px;background:linear-gradient(to bottom,transparent,var(--bg) 18px)}
+.welcome h2{text-align:center}
+.choice{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:18px;border:2px solid var(--line);background:var(--card);min-height:96px}
+.choice b{font-family:"Russo One",sans-serif;font-weight:400;font-size:22px;color:var(--accent)}
+.choice span{font-weight:400;color:var(--mute)}
+.choice[data-role=speler]{border-color:var(--red)}
+.qcards{display:grid;grid-auto-flow:column;grid-auto-columns:88%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 10px;scrollbar-width:none}
+.qcards::-webkit-scrollbar{display:none}
+.qc{scroll-snap-align:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px}
+.qc svg{width:100%;height:auto;display:block;border-radius:12px}
+.qc h3{font-size:21px;margin:12px 0 4px}
+.qc p{margin:0;font-size:17px}
+.qnav{display:grid;grid-template-columns:48px 1fr 48px;align-items:center;gap:8px;margin:4px 0 6px}
+.qnav button{font-size:24px;padding:0}
+.btn{display:inline-flex;align-items:center;text-decoration:none}
+.glide{animation:glide 2.6s ease-out infinite}
+@keyframes glide{0%{transform:translateX(30px)}70%,100%{transform:translateX(190px)}}
+@media(prefers-reduced-motion:reduce){.glide{animation:none;transform:translateX(120px)}}
+/* scorehulp */
+.picker{width:100%;font-weight:600}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.tm{border-radius:16px;padding:12px;text-align:center;border:2px solid var(--line);background:var(--card)}
+.tm.g{border-color:var(--yel)}.tm.r{border-color:var(--red)}
+.tm .who{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;line-height:1.2}
+.tm .who small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.tm .pts{font-family:"Russo One",sans-serif;font-size:clamp(46px,14vw,64px);line-height:1.05}
+.next{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px;background:var(--soft);border-radius:12px;padding:10px 12px}
+.timer{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0}
+.timer .clock{font-family:"Russo One",sans-serif;font-size:28px;min-width:84px}
+.timer .sq{width:44px;padding:0;font-size:20px}
+.timer.over .clock{color:var(--red)}
+.timer .tmsg{flex-basis:100%;color:var(--red);font-weight:700}
+.ask{margin-top:12px}
+.ask h3{margin-bottom:10px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button{min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;line-height:1.2}
+.opts button .mini{margin-bottom:2px}
+.opts button small{display:block;font-weight:400;color:var(--mute)}
+.opts button.g{border:2px solid var(--yel)}.opts button.r{border:2px solid var(--red)}
+.flash{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:light-dark(#E3F4E9,#0f3320);font-weight:600}
+.log{list-style:none;padding:0;margin:8px 0 0}
+.log li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.log li span:last-child{white-space:nowrap;font-weight:700}
+.mini{display:inline-block;width:14px;height:14px;border-radius:50%;border:2px solid #6b7186;vertical-align:-2px}
+.mini.g{background:var(--yel)}.mini.r{background:var(--red)}
+.game .help{width:100%;border:0;border-top:1px solid var(--line);border-radius:0;min-height:40px;font-size:14px;color:var(--accent);background:transparent}
+.intro{position:relative;height:clamp(320px,92vw,430px);max-width:560px;margin:0 auto}
+.intro-img{position:absolute;left:-24%;top:0;height:clamp(540px,155vw,650px);width:auto;max-width:none;z-index:0;filter:drop-shadow(0 8px 10px rgba(0,26,94,.18))}
+.bubble{position:relative;background:var(--card);border:2px solid var(--navy);border-radius:18px;padding:14px 16px;font-size:17px;line-height:1.4}
+.intro .bubble{position:absolute;right:0;top:14px;width:56%;z-index:1;box-shadow:0 6px 18px rgba(0,26,94,.12)}
+:root[data-theme=dark] .bubble{border-color:var(--accent)}
+.bubble b{display:block;font-family:"Russo One",sans-serif;font-weight:400;font-size:19px;margin-bottom:4px;color:var(--accent)}
+.bubble::after{content:"";position:absolute;left:-12px;top:62px;width:20px;height:20px;background:var(--card);border-left:2px solid var(--navy);border-bottom:2px solid var(--navy);transform:rotate(45deg)}
+:root[data-theme=dark] .bubble::after{border-color:var(--accent)}
+.qimg{position:relative;background:linear-gradient(180deg,#EEF4FB,#DCE8F5);border-radius:12px;height:clamp(190px,52vw,250px);overflow:hidden}
+.qimg img{position:absolute;left:0;right:0;top:4%;bottom:2%;width:100%;height:94%;object-fit:contain}
+.coach{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:end;margin:12px 0 0}
+.coach img{width:72px;height:96px;object-fit:contain;object-position:bottom}
+.coach .bubble{margin:0 0 10px;font-size:16px;padding:10px 12px}
+.coach .bubble::after{top:auto;bottom:14px}
+@media(max-width:360px){.intro .bubble{width:60%;font-size:15px;padding:10px 12px}}
+
+a.btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+
+#v-start{overflow:hidden;margin:-18px calc(-1*max(4vw,14px)) 0;padding:18px max(4vw,14px) 0}
+@media(min-width:700px){.intro-img{left:0}.intro .bubble{width:46%}}
+
+.lead{font-size:18px;font-weight:600;margin:4px 0 14px}
+
+/* ---- eenduidige knoppen in de hele app ---- */
+:root{--btn-line:light-dark(#001A5E,#7FA8F0);--btn-red-dark:#A80F15}
+button,.btn,.toc a{font:inherit;font-weight:700;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--btn-line);background:var(--card);color:var(--btn-line);box-shadow:0 3px 0 var(--btn-line);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .06s,box-shadow .06s;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:active:not(:disabled),.btn:active,.toc a:active{transform:translateY(3px);box-shadow:0 0 0 var(--btn-line)}
+button.primary,.btn.primary{background:var(--red);border-color:var(--btn-red-dark);color:#fff;box-shadow:0 3px 0 var(--btn-red-dark)}
+button.primary:active:not(:disabled),.btn.primary:active{box-shadow:0 0 0 var(--btn-red-dark)}
+button.on,:root[data-theme=dark] button.on{background:var(--btn-line);border-color:var(--btn-line);color:light-dark(#fff,#06102c)}
+button:disabled{opacity:.45;cursor:default;box-shadow:none}
+.toc a{min-height:44px;padding:8px 16px;border-radius:22px;font-size:15px}
+.choice{display:grid;justify-content:stretch;align-items:start;text-align:left;border:2px solid var(--btn-line);box-shadow:0 4px 0 var(--btn-line);padding:18px 20px;border-radius:18px}
+.choice[data-role=speler]{border-color:var(--btn-red-dark);box-shadow:0 4px 0 var(--btn-red-dark)}
+.choice:active{transform:translateY(4px);box-shadow:none!important}
+.opts button{display:flex}
+.opts button.g{border-color:#B08400;box-shadow:0 3px 0 #B08400;color:var(--ink)}
+.opts button.r{border-color:var(--btn-red-dark);box-shadow:0 3px 0 var(--btn-red-dark);color:var(--ink)}
+.opts button:not(.g):not(.r){color:var(--ink)}
+.game .help{width:calc(100% - 20px);margin:6px 10px 12px;min-height:40px;font-size:14px;border-radius:10px;border:2px solid var(--btn-line);box-shadow:0 3px 0 var(--btn-line);color:var(--btn-line)}
+.qnav button,.step button,.timer .sq{padding:0}
+#lanes button,#mins button{color:var(--btn-line)}
+#lanes button.on,#mins button.on{color:light-dark(#fff,#06102c)}
+select{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 12px;border-radius:12px;border:2px solid var(--btn-line);background:var(--card);color:var(--ink)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="stone-side"><rect x="-26" y="-11" width="52" height="22" rx="9" fill="#5d6378"/><rect x="-26" y="-3" width="52" height="5" fill="#878da3"/><path d="M-8 -11 v-10 h22 v6" fill="none" stroke="#E41B23" stroke-width="6" stroke-linecap="round"/></g></defs></svg>
+<header>
+  <svg class="house" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#0A4A9E"/><circle cx="100" cy="100" r="70" fill="#fff"/><circle cx="100" cy="100" r="46" fill="#E41B23"/><circle cx="100" cy="100" r="20" fill="#fff"/></svg>
+  <a class="top" href="#start" aria-label="Naar het startscherm">
+    <img alt="Logo Curling Montfoort" src="data:image/png;base64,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">
+    <div><h1>Curling Montfoort</h1><p id="sub">Spelregels, scorehulp en toernooi</p></div>
+  </a>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <section id="v-start">
+    <div class="intro">
+      <img class="intro-img" src="img/welkom-groot.webp" alt="De virtuele spelleider van Curling Montfoort heet je welkom">
+      <div class="bubble"><b>Hoi, welkom bij Curling Montfoort!</b> Ik ben jullie virtuele spelleider. Ik leg de regels uit en help bij het toernooi. Waar kan ik mee helpen?</div>
+    </div>
+    <div class="welcome">
+      <button class="choice" data-role="speler"><b>Speluitleg</b><span>De regels in 1 minuut, met voorbeelden.</span></button>
+      <button class="choice" data-role="leider"><b>Toernooi starten</b><span>Voor de spelleider: teams en schema maken, stand bijhouden.</span></button>
+      <p class="hint" style="text-align:center">Terug naar dit scherm? Tik op het logo bovenaan.</p>
+    </div>
+  </section>
+
+  <section id="v-snel">
+    <p class="lead">Je kunt snel aan de slag, maar eerst even een paar belangrijke punten voor een sportief en veilig potje curling!</p>
+    <div class="qcards" id="qcards">
+      <div class="qc">
+        <div class="qimg"><img src="img/uitleg.webp" alt="" loading="lazy"></div>
+        <h3>Veilig</h3><p>Niet op de baan lopen. Stenen terugdragen, niet schuiven.</p>
+      </div>
+      <div class="qc">
+        <div class="qimg"><img src="img/gooit.webp" alt="" loading="lazy"></div>
+        <h3>Schuiven, niet gooien</h3><p>De steen glijdt plat. Rolt of kantelt hij, dan is het een “roller” en krijg je strafpunten.</p>
+      </div>
+      <div class="qc">
+        <svg viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" rx="12" fill="#E6EEF8"/><g stroke="#6b7186" stroke-width="3"><circle cx="30" cy="70" r="11" fill="#F2B705"/><circle cx="56" cy="70" r="11" fill="#E41B23"/><circle cx="82" cy="70" r="11" fill="#F2B705"/><circle cx="108" cy="70" r="11" fill="#E41B23"/><circle cx="134" cy="70" r="11" fill="#F2B705"/><circle cx="160" cy="70" r="11" fill="#E41B23"/><circle cx="186" cy="70" r="11" fill="#F2B705"/><circle cx="212" cy="70" r="11" fill="#E41B23"/></g><text x="30" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#001A5E" font-family="Barlow,sans-serif">start</text><text x="212" y="104" text-anchor="middle" font-size="13" font-weight="700" fill="#001A5E" font-family="Barlow,sans-serif">laatste</text></svg>
+        <h3>Om en om, 4 stenen</h3><p>Bij de eerste beurt van een spel begint geel. Daarna begint degene die de beurt gewonnen heeft. Zijn er geen punten gescoord, dan begint degene die deze beurt ook begonnen is.</p>
+      </div>
+      <div class="qc">
+        <div class="qimg"><img src="img/meet.webp" alt="" loading="lazy"></div>
+        <h3>Dichtst bij wint</h3><p>De kleur met de steen het dichtst bij het midden wint de beurt.</p>
+      </div>
+      <div class="qc">
+        <svg viewBox="0 0 240 140" aria-hidden="true"><rect width="240" height="140" rx="12" fill="#E6EEF8"/><g transform="translate(100 70)"><circle r="62" fill="#0A4A9E"/><circle r="45" fill="#fff"/><circle r="30" fill="#E41B23"/><circle r="11" fill="#fff"/><g stroke="#6b7186" stroke-width="2.5"><circle cx="6" cy="-4" r="8" fill="#F2B705"/><circle cx="-20" cy="14" r="8" fill="#F2B705"/><circle cx="26" cy="22" r="8" fill="#F2B705"/><circle cx="-34" cy="-30" r="8" fill="#E41B23"/></g></g><g font-family="Barlow,sans-serif" font-weight="700" font-size="14" fill="#001A5E"><text x="176" y="40">2</text><text x="176" y="62">+1</text><text x="176" y="84">+1</text><text x="176" y="112" font-size="18">= 4</text></g></svg>
+        <h3>Tellen</h3><p>Winnende steen 2 punten, elke volgende steen op rij +1.</p>
+      </div>
+    </div>
+    <div class="qnav"><button id="q-prev" aria-label="Vorige">‹</button><div class="sc-dots" id="q-dots"></div><button id="q-next" aria-label="Volgende">›</button></div>
+    <div class="actions" style="justify-content:center"><a class="btn primary" href="#regels">Naar de complete spelregels</a></div>
+  </section>
+
+  <section id="v-score"><div id="score"></div></section>
+
+  <section id="v-regels">
+    <div class="card hero">
+      <h2>Spelregels</h2>
+      <p>Schuif om en om je stenen naar het house. <b>Dichtst bij het midden wint de beurt.</b></p>
+      <div class="safety"><b>Veilig</b> · Niet op de baan lopen. Stenen terugdragen, niet schuiven.</div>
+      <div class="toc"><a href="#r-telling">Telling</a><a href="#r-werpen">Werpen</a><a href="#r-volgorde">Wie begint</a><a href="#r-roller">Roller</a></div>
+    </div>
+
+    <div class="card" id="r-telling">
+      <h2>Telling</h2>
+      <p><b>Winnende steen 2 punten, elke volgende steen op rij +1.</b> Een steen telt als hij voor meer dan de helft in de blauwe cirkel ligt.</p>
+      <div class="qcards" id="sccards"></div>
+      <div class="qnav"><button id="sc-prev" aria-label="Vorig voorbeeld">‹</button><div class="sc-dots" id="sc-dots"></div><button id="sc-next" aria-label="Volgend voorbeeld">›</button></div>
+      <div class="actions"><button id="sc-play">Opnieuw afspelen</button></div>
+      <details><summary>Meer uitleg</summary>
+        <ul class="rules">
+          <li>Alleen het team met de dichtstbijzijnde steen krijgt punten.</li>
+          <li>Tel door zolang er geen steen van de andere kleur tussen ligt (gemeten vanaf het midden).</li>
+          <li>Maximaal 5 punten per beurt (2 + 1 + 1 + 1).</li>
+          <li><b>Nulscore</b> als er geen steen telt, of als de dichtstbijzijnde gele en rode steen precies even ver liggen.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card" id="r-werpen">
+      <h2>Werpen</h2>
+      <p><b>Schuiven, niet gooien.</b> Rolt of kantelt de steen, dan is het een roller.</p>
+      <div class="throws">
+        <figure><svg viewBox="0 0 300 80" class="th" aria-label="Goede worp: de steen schuift"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st good"><use href="#stone-side"/></g></svg><figcaption><span class="ok">✓</span> Goed</figcaption></figure>
+        <figure><svg viewBox="0 0 300 80" class="th" aria-label="Roller: de steen kantelt"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st bad"><use href="#stone-side"/></g><g class="x"><line x1="250" y1="12" x2="280" y2="42"/><line x1="280" y1="12" x2="250" y2="42"/></g></svg><figcaption><span class="bad">✗</span> Roller (zijkant)</figcaption></figure>
+        <figure><svg viewBox="0 0 300 110" class="th" aria-label="Roller van bovenaf: de steen valt op zijn kant en rolt door">
+          <rect x="0" y="18" width="300" height="74" fill="#F4F8FD"/><line x1="0" y1="18" x2="300" y2="18" stroke="#9fb3cf" stroke-width="2"/><line x1="0" y1="92" x2="300" y2="92" stroke="#9fb3cf" stroke-width="2"/>
+          <line x1="230" y1="18" x2="230" y2="92" stroke="#E41B23" stroke-width="2" opacity=".5"/>
+          <g class="tv-top"><circle r="17" fill="#6b7186"/><circle r="12" fill="#878da3"/><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#E41B23"/><circle r="4" fill="#B5121A"/></g>
+          <g class="tv-band"><rect x="-17" y="-10" width="34" height="20" rx="6" fill="#5d6378"/><clipPath id="bandclip"><rect x="-17" y="-10" width="34" height="20" rx="6"/></clipPath><g clip-path="url(#bandclip)"><g class="tv-stripes" fill="#9aa1b6"><rect x="-30" y="-10" width="4" height="20"/><rect x="-18" y="-10" width="4" height="20"/><rect x="-6" y="-10" width="4" height="20"/><rect x="6" y="-10" width="4" height="20"/><rect x="18" y="-10" width="4" height="20"/><rect x="30" y="-10" width="4" height="20"/></g></g><rect x="-17" y="9" width="34" height="3" rx="1.5" fill="#E41B23"/></g>
+          <g class="x x2"><line x1="272" y1="24" x2="290" y2="42"/><line x1="290" y1="24" x2="272" y2="42"/></g>
+        </svg><figcaption><span class="bad">✗</span> Roller (bovenaf): de steen kantelt tijdens het schuiven op zijn kant en rolt door</figcaption></figure>
+      </div>
+      <div class="actions"><button id="th-play">Speel af</button></div>
+    </div>
+
+    <div class="card" id="r-volgorde">
+      <h2>Wie begint</h2>
+      <p><b>4 stenen per team, om en om.</b> Bij de eerste beurt van een spel begint geel. Daarna begint degene die de beurt gewonnen heeft. <b>Zijn er geen punten gescoord, dan begint degene die deze beurt ook begonnen is.</b></p>
+      <div class="order" aria-label="Werpvolgorde">
+        <span class="o g">1</span><span class="o r">2</span><span class="o g">3</span><span class="o r">4</span><span class="o g">5</span><span class="o r">6</span><span class="o g">7</span><span class="o r last">8</span>
+      </div>
+      <details><summary>Meer uitleg</summary>
+        <p class="hint">De laatste steen is een voordeel. Daarom begint de winnaar: zo krijgt de verliezer de laatste steen.</p>
+        <div class="starts">
+          <div><b>Beurt gewonnen</b><span>De winnaar begint.</span></div>
+          <div><b>Nulscore (geen punten)</b><span>Wie deze beurt begon, begint ook de volgende.</span></div>
+          <div><b>Roller</b><span>Wie de roller gooide, begint.</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" id="r-roller">
+      <h2>Roller</h2>
+      <p><b>De beurt stopt meteen. De tegenpartij krijgt 2 punten</b>, of 4 als het de laatste steen van het team was.</p>
+      <details><summary>Meer uitleg</summary>
+        <table class="pen"><thead><tr><th class="n">Roller met</th><th>Punten tegenpartij</th></tr></thead>
+          <tbody><tr><td class="n">1e, 2e of 3e steen van het team</td><td><b>2</b></td></tr><tr><td class="n">4e (laatste) steen van het team</td><td><b>4</b></td></tr></tbody></table>
+        <p class="hint">Wie de roller gooide, begint de volgende beurt. Voorbeeld: rood gooit met de 2e steen een roller. Geel krijgt 2 punten, rood begint.</p>
+      </details>
+    </div>
+
+    <div class="card" id="r-tijd">
+      <h2>Tijd om?</h2>
+      <p><b>Maak de lopende beurt nog af.</b> De uitslag is het totaal van alle beurten.</p>
+    </div>
+  </section>
+
+  <section id="v-opzet">
+    <div class="card">
+      <h2>Groep en baanhuur</h2>
+      <label class="l" for="np">Aantal spelers</label>
+      <div class="step"><button id="minus" aria-label="Minder spelers">−</button><input id="np" type="number" inputmode="numeric" min="2" max="40"><button id="plus" aria-label="Meer spelers">+</button></div>
+      <p class="hint" id="np-hint"></p>
+      <label class="l" for="names">Namen (optioneel)</label>
+      <textarea id="names" placeholder="Bijv. Jan, Jos, Joop, Henk"></textarea>
+      <p class="hint">Scheid de namen met een komma of zet ze onder elkaar. Leeg laten mag: dan heten ze Speler 1, Speler 2, enzovoort.</p>
+      <label class="l">Banen</label>
+      <div class="seg" id="lanes">
+        <button data-l="1"><span class="dot d-blauw"></span>1 baan</button>
+        <button data-l="2"><span class="dot d-blauw"></span><span class="dot d-rood"></span>2 banen</button>
+      </div>
+      <label class="l">Huurtijd</label>
+      <div class="seg" id="mins">
+        <button data-m="60">1 uur</button><button data-m="90">1½ uur</button><button data-m="120">2 uur</button><button data-m="150">2½ uur</button><button data-m="180">3 uur</button>
+      </div>
+      <label class="l" for="start">Starttijd baanhuur</label>
+      <input id="start" type="time">
+      <p class="hint">Eerst 5 minuten uitleg. Wisseltijd 5 minuten, automatisch korter (minimaal 2) als de wedstrijden anders onder de 10 minuten komen. Wedstrijden duren maximaal 25 minuten.</p>
+    </div>
+    <h2>Voorstellen</h2>
+    <div id="variants"></div>
+    <div class="actions"><button id="reset">Nieuw toernooi (alles wissen)</button></div>
+  </section>
+
+  <section id="v-teams"><div id="teams"></div></section>
+  <section id="v-schema"><div id="schema"></div></section>
+  <section id="v-stand"><div id="stand"></div></section>
+</main>
+<script>
+// Rekenkern Curling Montfoort toernooi
+const CM = (() => {
+  const UITLEG = 5, MIND = 10, HARDMIN = 9, MAXD = 25, MAXP = 40;
+  const DEFAULT_N = p => p <= 10 ? 2 : p <= 13 ? 3 : p <= 18 ? 4 : p <= 22 ? 5 : p <= 27 ? 6 : 8;
+
+  function timing(T, rounds, fixedW) {
+    const per = (T - UITLEG) / rounds;
+    const ws = fixedW ? [fixedW] : [5, 4, 3, 2];
+    for (const w of ws) {
+      const d = Math.floor(per - w);
+      if (d >= MIND) return d > MAXD ? { dur: MAXD, w, over: true } : { dur: d, w, over: false };
+    }
+    const w = ws[ws.length - 1], d = Math.floor(per - w);
+    return d >= HARDMIN ? { dur: d, w, over: false } : null;
+  }
+
+  function sizes(P, N) {
+    const b = Math.floor(P / N), r = P % N;
+    return Array.from({ length: N }, (_, i) => b + (i < r ? 1 : 0));
+  }
+  function validN(P, N) {
+    const s = sizes(P, N);
+    if (s.some(x => x < 2 || x > 5)) return false;
+    const fives = s.filter(x => x === 5).length;
+    return !(N > 2 && N !== 8 && fives > N / 2);
+  }
+
+  // alle paren, k keer (bij herhaling thuis/uit gewisseld)
+  function pairs(ids, k) {
+    const out = [];
+    for (let rep = 0; rep < k; rep++)
+      for (let i = 0; i < ids.length; i++)
+        for (let j = i + 1; j < ids.length; j++)
+          out.push({ a: rep % 2 ? ids[j] : ids[i], b: rep % 2 ? ids[i] : ids[j], rep });
+    return out;
+  }
+
+  // cirkelmethode: rondes waarin elk team hooguit 1x speelt (bij oneven aantal rust er 1)
+  function circle(ids, k) {
+    const t = ids.slice(); if (t.length % 2) t.push(null);
+    const n = t.length, rounds = [];
+    for (let rep = 0; rep < k; rep++) {
+      const a = t.slice();
+      for (let r = 0; r < n - 1; r++) {
+        const rd = [];
+        for (let i = 0; i < n / 2; i++) {
+          const x = a[i], y = a[n - 1 - i];
+          if (x === null || y === null) continue;
+          const flip = (r + rep) % 2 === 1;
+          rd.push({ a: flip ? y : x, b: flip ? x : y, rep });
+        }
+        rounds.push(rd);
+        a.splice(1, 0, a.pop());
+      }
+    }
+    return rounds;
+  }
+  function schedule(ids, k, L) {
+    if (Math.floor(ids.length / 2) <= L) return circle(ids, k);
+    return pack(pairs(ids, k), L);
+  }
+
+  // verdeel wedstrijden over tijdsloten met max L tegelijk; rust zo eerlijk mogelijk
+  function pack(matches, L) {
+    let rem = matches.map((m, i) => ({ ...m, idx: i }));
+    const last = {}, played = {}, slots = [];
+    const sc = (m, s) => {
+      const minRep = Math.min(...rem.map(x => x.rep));
+      const w = t => s - (last[t] ?? -2);
+      return Math.min(w(m.a), 4) + Math.min(w(m.b), 4) - 0.3 * ((played[m.a] || 0) + (played[m.b] || 0))
+        - 100 * (m.rep - minRep) - m.idx * 1e-4;
+    };
+    while (rem.length) {
+      const s = slots.length;
+      let best = null, bs = -Infinity;
+      for (let i = 0; i < rem.length; i++) {
+        const si = sc(rem[i], s);
+        if (L === 1 || rem.length === 1) { if (si > bs) { bs = si; best = [rem[i]]; } continue; }
+        let paired = false;
+        for (let j = i + 1; j < rem.length; j++) {
+          const x = rem[i], y = rem[j];
+          if (x.a === y.a || x.a === y.b || x.b === y.a || x.b === y.b) continue;
+          paired = true;
+          const v = si + sc(y, s) + 50;
+          if (v > bs) { bs = v; best = [x, y]; }
+        }
+        if (!paired && si > bs) { bs = si; best = [rem[i]]; }
+      }
+      for (const m of best) { last[m.a] = last[m.b] = s; played[m.a] = (played[m.a] || 0) + 1; played[m.b] = (played[m.b] || 0) + 1; }
+      slots.push(best);
+      rem = rem.filter(m => !best.includes(m));
+    }
+    return slots;
+  }
+
+  // kleuren: geel naar team dat het minst geel had
+  function colour(slots) {
+    const g = {}, r = {};
+    for (const sl of slots) for (const m of sl) {
+      const ga = g[m.a] || 0, gb = g[m.b] || 0;
+      let geel = m.a, rood = m.b;
+      if (gb < ga || (gb === ga && (r[m.b] || 0) > (r[m.a] || 0))) { geel = m.b; rood = m.a; }
+      g[geel] = (g[geel] || 0) + 1; r[rood] = (r[rood] || 0) + 1;
+      m.geel = geel; m.rood = rood;
+    }
+    return slots;
+  }
+
+  const LANES = ['blauw', 'rood'];
+
+  // ---------- varianten ----------
+  function variants(P, L, T) {
+    const out = [];
+    if (P < 4) return out;
+    for (let N = 2; N <= 8; N++) {
+      if (!validN(P, N)) continue;
+      const sz = sizes(P, N), ids = [...Array(N).keys()];
+      const lanesUsed = Math.min(L, Math.floor(N / 2));
+      // iedereen tegen iedereen, 1-3 keer
+      for (let k = (N === 2 ? 2 : 1); k <= 3; k++) {
+        const slots = schedule(ids, k, lanesUsed);
+        const t = timing(T, slots.length);
+        if (!t) continue;
+        out.push({ kind: 'rr', N, k, sizes: sz, rounds: slots.length, ...t, games: k * (N - 1), lanesUsed });
+      }
+      // poules (alleen 2 banen, even aantal teams, min 6)
+      if (L === 2 && N % 2 === 0 && N >= 6) {
+        const p = N / 2, pg = p * (p - 1) / 2;
+        for (const fin of [true, false]) {
+          const rounds = pg + (fin ? Math.ceil(p / 2) : 0);
+          const t = timing(T, rounds);
+          if (!t) continue;
+          out.push({ kind: 'poule', N, fin, sizes: sz, rounds, ...t, games: (p - 1) + (fin ? 1 : 0), lanesUsed: 2 });
+        }
+      }
+      // husselvorm
+      if (N <= 4) {
+        const g = Math.min(L, Math.floor(N / 2));
+        const playShare = sizes(P, N).slice(0, 2 * g).reduce((a, b) => a + b, 0) / P;
+        for (let R = 2; R <= 12; R++) {
+          const t = timing(T, R, 5);
+          if (!t) continue;
+          out.push({ kind: 'hussel', N, sizes: sz, rounds: R, ...t, games: R * playShare, lanesUsed: g, playShare });
+        }
+      }
+    }
+    for (const v of out) {
+      v.netto = Math.round(v.games * v.dur);
+      let s = v.netto;
+      if (v.over) s -= 1000;
+      if (v.dur < MIND) s *= 0.9;
+      if (v.N === DEFAULT_N(P)) s += 3;
+      if (v.kind === 'hussel') s += v.N === 2 ? 2000 : -1000;
+      if (v.kind === 'poule' && v.fin) s += 1;
+      v.score = s;
+      v.label = label(v);
+    }
+    out.sort((a, b) => b.score - a.score);
+    // dubbele varianten (zelfde soort + N) inkorten tot beste
+    const seen = new Set(), res = [];
+    for (const v of out) {
+      const key = v.kind + v.N + (v.kind === 'poule' ? v.fin : '');
+      if (seen.has(key)) continue;
+      seen.add(key); res.push(v);
+    }
+    const ok = res.filter(v => !v.over);
+    return (ok.length ? ok : res);
+  }
+
+  function label(v) {
+    if (v.kind === 'rr') return v.N === 2 ? `${v.k}× tegen elkaar` : v.k === 1 ? 'Iedereen tegen iedereen' : `${v.k}× iedereen tegen iedereen`;
+    if (v.kind === 'poule') return v.fin ? 'Poule per baan + finales' : 'Poule per baan';
+    return 'Husselvorm';
+  }
+
+  // ---------- schema bouwen ----------
+  function shuffle(a, rnd = Math.random) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+  function makeTeams(players, N, rnd) {
+    const sz = sizes(players.length, N), sh = shuffle(players.map((_, i) => i), rnd);
+    let k = 0;
+    return sz.map((s, i) => ({ name: `Team ${i + 1}`, players: sh.slice(k, k += s) }));
+  }
+
+  function build(v, players, rnd = Math.random) {
+    let id = 0;
+    const g = (lane, geel, rood, extra = {}) => ({ id: id++, lane, geel, rood, sg: null, sr: null, ...extra });
+    if (v.kind === 'rr') {
+      const ids = [...Array(v.N).keys()];
+      const slots = colour(schedule(ids, v.k, v.lanesUsed));
+      return { mode: 'team', teams: makeTeams(players, v.N, rnd), slots: slots.map(sl => sl.map((m, i) => g(LANES[i], m.geel, m.rood, { phase: 'rr' }))) };
+    }
+    if (v.kind === 'poule') {
+      const p = v.N / 2, A = [...Array(p).keys()], B = A.map(x => x + p);
+      const sa = colour(schedule(A, 1, 1)), sb = colour(schedule(B, 1, 1));
+      const slots = sa.map((sl, i) => [g('blauw', sl[0].geel, sl[0].rood, { phase: 'poule', poule: 0 }), g('rood', sb[i][0].geel, sb[i][0].rood, { phase: 'poule', poule: 1 })]);
+      if (v.fin) {
+        const ranks = [...Array(p).keys()].map(i => p - i);
+        for (let i = 0; i < ranks.length; i += 2)
+          slots.push(ranks.slice(i, i + 2).map((r, j) => g(LANES[j], null, null, { phase: 'final', rank: r })));
+      }
+      const teams = makeTeams(players, v.N, rnd);
+      teams.forEach((t, i) => t.poule = i < p ? 0 : 1);
+      return { mode: 'team', teams, slots };
+    }
+    // husselvorm
+    const P = players.length, sz = sizes(P, v.N), gpr = v.lanesUsed;
+    const played = Array(P).fill(0), mate = {};
+    const key = (a, b) => a < b ? a + '-' + b : b + '-' + a;
+    const slots = [];
+    for (let r = 0; r < v.rounds; r++) {
+      const order = shuffle([...Array(P).keys()], rnd).sort((a, b) => played[a] - played[b]);
+      const tsz = sz.slice(0, 2 * gpr), n = tsz.reduce((a, b) => a + b, 0);
+      const playing = order.slice(0, n);
+      let best = null, bc = Infinity;
+      for (let t = 0; t < 400; t++) {
+        const sh = shuffle(playing, rnd); let k = 0;
+        const teams = tsz.map(s => sh.slice(k, k += s));
+        let c = 0;
+        for (const tm of teams) for (let i = 0; i < tm.length; i++) for (let j = i + 1; j < tm.length; j++) c += (mate[key(tm[i], tm[j])] || 0) ** 2;
+        if (c < bc) { bc = c; best = teams; if (!c) break; }
+      }
+      for (const tm of best) { for (const p of tm) played[p]++; for (let i = 0; i < tm.length; i++) for (let j = i + 1; j < tm.length; j++) mate[key(tm[i], tm[j])] = (mate[key(tm[i], tm[j])] || 0) + 1; }
+      const sl = [];
+      for (let i = 0; i < gpr; i++) sl.push(g(LANES[i], best[2 * i], best[2 * i + 1], { phase: 'hussel' }));
+      slots.push(sl);
+    }
+    return { mode: 'hussel', teams: [], slots };
+  }
+
+  // ---------- stand ----------
+  // matches: [{a:[ids], b:[ids], sa, sb}] ; ids = team- of spelernummers
+  function standings(ids, matches, h2h = true) {
+    const st = {};
+    for (const i of ids) st[i] = { id: i, gs: 0, w: 0, d: 0, l: 0, pts: 0, voor: 0, tegen: 0 };
+    for (const m of matches) {
+      if (m.sa == null || m.sb == null) continue;
+      const res = [[m.a, m.sa, m.sb], [m.b, m.sb, m.sa]];
+      for (const [side, f, a] of res) for (const i of side) {
+        const s = st[i]; if (!s) continue;
+        s.gs++; s.voor += f; s.tegen += a;
+        if (f > a) { s.w++; s.pts += 3; } else if (f === a) { s.d++; s.pts += 1; } else s.l++;
+      }
+    }
+    const list = Object.values(st);
+    for (const s of list) s.saldo = s.voor - s.tegen;
+    const base = (x, y) => y.pts - x.pts || y.saldo - x.saldo || y.voor - x.voor;
+    list.sort(base);
+    if (!h2h) for (let k = 1; k < list.length; k++) if (list[k].gs && base(list[k - 1], list[k]) === 0) list[k].tie = true;
+    if (h2h) {
+      // onderling resultaat binnen groepen die op alle drie gelijk staan
+      let i = 0;
+      while (i < list.length) {
+        let j = i + 1;
+        while (j < list.length && base(list[i], list[j]) === 0) j++;
+        if (j - i > 1) {
+          const grp = list.slice(i, j), set = new Set(grp.map(s => s.id));
+          const sub = standings([...set], matches.filter(m => set.has(m.a[0]) && set.has(m.b[0])), false);
+          const pos = Object.fromEntries(sub.map((s, k) => [s.id, k]));
+          const subBase = Object.fromEntries(sub.map(s => [s.id, s]));
+          grp.sort((x, y) => base(subBase[x.id], subBase[y.id]));
+          list.splice(i, j - i, ...grp);
+          // markeer echte gelijke stand (ook onderling gelijk)
+          for (let k = i + 1; k < j; k++) if (base(subBase[list[k - 1].id], subBase[list[k].id]) === 0) list[k].tie = true;
+          void pos;
+        }
+        i = j;
+      }
+    }
+    return list;
+  }
+
+  return { timing, sizes, validN, variants, build, standings, pack, pairs, schedule, DEFAULT_N, UITLEG, MAXP };
+})();
+
+
+</script>
+<script>
+{
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const KEY = 'cm-toernooi-v1';
+let S = { np: 12, names: '', lanes: 1, mins: 60, start: '19:00', plan: null, confirm: null };
+try { const d = JSON.parse(localStorage.getItem(KEY)); if (d) S = { ...S, ...d, confirm: null }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+
+const nameList = () => S.names.split(/[\n,;]+/).map(x => x.trim()).filter(Boolean);
+const players = () => { const n = nameList(); return n.length ? n : Array.from({ length: S.np }, (_, i) => `Speler ${i + 1}`); };
+const P = () => nameList().length || S.np;
+const laneName = l => l === 'blauw' ? 'Blauwe baan' : 'Rode baan';
+const hm = m => `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+const toMin = t => { const [h, m] = (t || '19:00').split(':').map(Number); return h * 60 + m; };
+const hasScores = () => S.plan && S.plan.slots.some(sl => sl.some(g => g.sg != null || g.sr != null));
+
+// ---------- Opzet ----------
+function renderOpzet() {
+  $('#np').value = P(); $('#np').disabled = nameList().length > 0;
+  $('#np-hint').textContent = nameList().length ? `${P()} namen ingevoerd` : 'Minimaal 4 spelers (2 teams van 2), maximaal 40.';
+  if ($('#names').value !== S.names) $('#names').value = S.names; $('#start').value = S.start;
+  document.querySelectorAll('#lanes button').forEach(b => b.classList.toggle('on', +b.dataset.l === S.lanes));
+  document.querySelectorAll('#mins button').forEach(b => b.classList.toggle('on', +b.dataset.m === S.mins));
+  const p = P(), box = $('#variants');
+  if (p < 4) { box.innerHTML = `<div class="card empty">Met minder dan 4 spelers is er geen toernooi mogelijk. Gebruik de spelregels en speel vrij.</div>`; return; }
+  if (p > CM.MAXP) { box.innerHTML = `<div class="card empty">Maximaal ${CM.MAXP} spelers (8 teams van 5).</div>`; return; }
+  const vs = CM.variants(p, S.lanes, S.mins);
+  if (!vs.length) { box.innerHTML = `<div class="card empty">Geen passende opzet voor ${p} spelers op ${S.lanes} baan in ${S.mins} minuten.${S.lanes === 1 ? ' Kies 2 banen of meer huurtijd.' : ' Kies meer huurtijd.'}</div>`; return; }
+  const main = vs.filter(v => v.kind !== 'hussel' || v.N === 2).slice(0, 3);
+  const hus = vs.find(v => v.kind === 'hussel' && !main.includes(v));
+  const list = hus ? [...main, hus] : main;
+  box.innerHTML = list.map((v, i) => {
+    const sel = S.plan && S.plan.key === key(v);
+    const per = v.kind === 'hussel' ? 'speler' : 'team';
+    const nGames = v.kind === 'hussel' ? `${v.rounds} speelrondes` : `${Number.isInteger(v.games) ? v.games : v.games.toFixed(1)} wedstrijden per team`;
+    const notes = [];
+    if (v.kind === 'hussel') notes.push('Na elke ronde worden de spelers opnieuw gehusseld; de stand wordt per speler bijgehouden.' + (v.playShare < 1 ? ' Niet iedereen speelt elke ronde; de app laat iedereen om de beurt rusten.' : ''));
+    if (v.kind === 'poule') notes.push(`Elke baan een eigen poule van ${v.N / 2}.` + (v.fin ? ' Daarna finales voor alle plaatsen; de finale om plek 1 als laatste.' : ''));
+    if (S.lanes === 2 && v.lanesUsed < 2) notes.push('Er kan maar één wedstrijd tegelijk: een tweede baan is niet nodig.');
+    if (v.dur < 10) notes.push('Korte wedstrijden (9 min): het kan niet langer met deze groep en tijd.');
+    const warn = sel ? '' : (S.confirm === key(v) ? `<div class="warn">Er zijn al uitslagen ingevoerd. Die worden gewist. Klik nogmaals om door te gaan.</div>` : '');
+    return `<div class="var ${i === 0 ? 'best' : ''}">
+      <div class="hd"><h3>${esc(v.label)}</h3><span class="badge ${i === 0 ? '' : 'alt'}">${i === 0 ? 'Aanbevolen' : v.kind === 'hussel' && v.N > 2 ? 'Alternatief voor kleine groep' : 'Alternatief'}</span></div>
+      <div class="big">${v.rounds} × ${v.dur} min</div>
+      <div class="facts"><span><b>${v.N} teams</b> van ${[...new Set(v.sizes)].sort((a, b) => b - a).join(' en ')} spelers${new Set(v.sizes).size > 1 ? ` (${v.sizes.join(', ')})` : ''}</span><span>wissel <b>${v.w} min</b></span><span>${nGames}</span><span>netto speeltijd per ${per} <b>${v.netto} min</b></span></div>
+      ${notes.map(n => `<div class="note">${esc(n)}</div>`).join('')}${warn}
+      <button class="${sel ? 'on' : 'primary'}" data-pick="${i}">${sel ? '✓ Gekozen' : 'Kies deze opzet'}</button>
+    </div>`;
+  }).join('');
+  box.querySelectorAll('[data-pick]').forEach(b => b.onclick = () => pick(list[+b.dataset.pick]));
+}
+const key = v => [v.kind, v.N, v.k || '', v.fin || '', v.rounds, P(), S.lanes, S.mins].join('|');
+
+function pick(v) {
+  const k = key(v);
+  if (S.plan && S.plan.key === k) { go('schema'); return; }
+  if (hasScores() && S.confirm !== k) { S.confirm = k; renderOpzet(); return; }
+  const b = CM.build(v, players());
+  S.plan = { key: k, v, players: players(), ...b }; S.confirm = null;
+  save(); render(); go(b.mode === 'hussel' ? 'schema' : 'teams');
+}
+
+// ---------- Teams ----------
+function renderTeams() {
+  const el = $('#teams'), pl = S.plan;
+  if (!pl) { el.innerHTML = `<div class="card empty">Kies eerst een opzet bij <a href="#opzet">Opzet</a>.</div>`; return; }
+  if (pl.mode === 'hussel') {
+    el.innerHTML = `<div class="card"><h2>Husselvorm</h2><p>Er zijn geen vaste teams. Bij elke speelronde stelt de app nieuwe teams samen, zodat iedereen zoveel mogelijk met andere spelers speelt. De teams per ronde staan bij <a href="#schema">Schema</a>.</p>
+      <h3>Spelers (${pl.players.length})</h3><div class="chips">${pl.players.map(p => `<span class="chip">${esc(p)}</span>`).join('')}</div>
+      <div class="actions"><button id="rehus" ${hasScores() ? 'disabled' : ''}>Opnieuw husselen</button></div>${hasScores() ? '<p class="hint">Husselen kan niet meer nadat er uitslagen zijn ingevoerd.</p>' : ''}</div>`;
+    const rb = $('#rehus'); if (rb) rb.onclick = () => { Object.assign(pl, CM.build(pl.v, pl.players)); save(); render(); };
+    return;
+  }
+  const poules = pl.v.kind === 'poule';
+  const card = (t, i) => `<div class="card team">
+      <input class="tn" data-t="${i}" value="${esc(t.name)}" aria-label="Teamnaam ${i + 1}">
+      <div class="chips">${t.players.slice().sort((a, b) => a - b).map(p => `<span class="chip">${esc(pl.players[p])}</span>`).join('')}</div>
+      <p class="hint">${t.players.length} spelers${t.players.length === 2 ? ' · ieder gooit 2 stenen' : t.players.length === 3 ? ' · één speler gooit 2 stenen (rouleren)' : t.players.length === 5 ? ' · elke beurt zit één speler over (rouleren)' : ''}</p></div>`;
+  let html = `<h2>Teams</h2><p class="hint" style="margin-bottom:12px">Tik op een teamnaam om die te wijzigen.</p>`;
+  if (poules) for (const p of [0, 1]) html += `<h3><span class="dot d-${p ? 'rood' : 'blauw'}"></span>Poule ${p ? 'Rode' : 'Blauwe'} baan</h3><div class="grid2">${pl.teams.map((t, i) => t.poule === p ? card(t, i) : '').join('')}</div>`;
+  else html += `<div class="grid2">${pl.teams.map(card).join('')}</div>`;
+  html += `<div class="actions"><button id="reteam" ${hasScores() ? 'disabled' : ''}>Spelers opnieuw verdelen</button></div>${hasScores() ? '<p class="hint">Opnieuw verdelen kan niet meer nadat er uitslagen zijn ingevoerd.</p>' : ''}`;
+  el.innerHTML = html;
+  el.querySelectorAll('.tn').forEach(inp => inp.oninput = () => { pl.teams[+inp.dataset.t].name = inp.value || `Team ${+inp.dataset.t + 1}`; save(); });
+  el.querySelectorAll('.tn').forEach(inp => inp.onchange = () => render());
+  const rt = $('#reteam'); if (rt) rt.onclick = () => {
+    const names = pl.teams.map(t => t.name), poule = pl.teams.map(t => t.poule);
+    const nt = CM.build(pl.v, pl.players).teams; nt.forEach((t, i) => { t.name = names[i]; t.poule = poule[i]; }); pl.teams = nt; save(); render();
+  };
+}
+
+// ---------- stand-berekening ----------
+const done = g => g.sg != null && g.sr != null;
+function teamMatches(pl, filter = () => true) {
+  return pl.slots.flat().filter(g => filter(g) && resolved(pl, g).geel != null)
+    .map(g => { const r = resolved(pl, g); return { a: [r.geel], b: [r.rood], sa: g.sg, sb: g.sr }; });
+}
+function pouleTable(pl, p) {
+  const ids = pl.teams.map((t, i) => i).filter(i => pl.teams[i].poule === p);
+  return CM.standings(ids, teamMatches(pl, g => g.phase === 'poule' && g.poule === p));
+}
+function poulesDone(pl) { return pl.slots.flat().filter(g => g.phase === 'poule').every(done); }
+function resolved(pl, g) {
+  if (g.phase !== 'final') return g;
+  if (!poulesDone(pl)) return { geel: null, rood: null };
+  const a = pouleTable(pl, 0)[g.rank - 1].id, b = pouleTable(pl, 1)[g.rank - 1].id;
+  const geelCount = t => pl.slots.flat().filter(x => x.phase === 'poule' && x.geel === t).length;
+  return geelCount(b) < geelCount(a) ? { geel: b, rood: a } : { geel: a, rood: b };
+}
+
+// ---------- Schema ----------
+function renderSchema() {
+  const el = $('#schema'), pl = S.plan;
+  if (!pl) { el.innerHTML = `<div class="card empty">Kies eerst een opzet bij <a href="#opzet">Opzet</a>.</div>`; return; }
+  const v = pl.v, t0 = toMin(S.start) + CM.UITLEG;
+  const name = (g, side) => {
+    if (pl.mode === 'hussel') return `<span class="nm">${side === 'geel' ? 'Team geel' : 'Team rood'}<small>${g[side].map(p => esc(pl.players[p])).join(', ')}</small></span>`;
+    const r = resolved(pl, g);
+    if (r[side] == null) return `<span class="nm">Nr ${g.rank} ${side === 'geel' ? 'Blauwe' : 'Rode'} baan<small>na de poules bekend</small></span>`;
+    return `<span class="nm">${esc(pl.teams[r[side]].name)}</span>`;
+  };
+  let fin = 0;
+  const rows = pl.slots.map((sl, i) => {
+    const s = t0 + i * (v.dur + v.w);
+    const ph = sl[0].phase === 'final' ? `Finaleronde ${++fin}` : pl.mode === 'hussel' ? `Speelronde ${i + 1}` : `Ronde ${i + 1}`;
+    return `<div class="slot"><div class="time">${hm(s)}<small>tot ${hm(s + v.dur)}</small></div><div><div class="phase">${ph}</div><div class="games">${sl.map(g => {
+      const open = pl.mode === 'hussel' || resolved(pl, g).geel != null;
+      const fl = g.phase === 'final' ? `<div class="phase" style="padding:6px 12px 0">Om plaats ${2 * g.rank - 1} en ${2 * g.rank}</div>` : '';
+      const win = done(g) ? (g.sg > g.sr ? 'geel' : g.sr > g.sg ? 'rood' : '') : '';
+      return `<div class="game"><div class="lane ${g.lane}">${laneName(g.lane)}</div>${fl}
+        <div class="side ${win === 'geel' ? 'win' : ''}"><span class="stone s-geel" title="Geel"></span>${name(g, 'geel')}<input data-g="${g.id}" data-s="sg" inputmode="numeric" type="number" min="0" max="99" aria-label="Score geel" value="${g.sg ?? ''}" ${open ? '' : 'disabled'}></div>
+        <div class="side ${win === 'rood' ? 'win' : ''}"><span class="stone s-rood" title="Rood"></span>${name(g, 'rood')}<input data-g="${g.id}" data-s="sr" inputmode="numeric" type="number" min="0" max="99" aria-label="Score rood" value="${g.sr ?? ''}" ${open ? '' : 'disabled'}></div>${open ? `<button class="help" data-help="${g.id}">Scorehulp voor deze wedstrijd</button>` : ''}</div>`;
+    }).join('')}</div></div></div>`;
+  }).join('');
+  el.innerHTML = `<div class="card"><h2>Schema</h2>
+    <p class="hint">${hm(toMin(S.start))} uitleg (5 min) · wedstrijden van ${v.dur} min · wissel ${v.w} min. Geel begint met werpen. Een begonnen beurt mag na de tijd worden afgemaakt. Vul per wedstrijd de stenenpunten in.</p>
+    ${rows}</div>`;
+  el.querySelectorAll('[data-help]').forEach(b => b.onclick = () => { H().cur = 'g' + b.dataset.help; step = { s: 'who' }; flash = ''; save(); go('score'); });
+  el.querySelectorAll('input[data-g]').forEach(inp => inp.onchange = () => {
+    const g = pl.slots.flat().find(x => x.id === +inp.dataset.g);
+    const val = inp.value === '' ? null : Math.max(0, Math.min(99, Math.round(+inp.value)));
+    g[inp.dataset.s] = val; save(); renderNav();
+    // finales kunnen vrijkomen: schema opnieuw tekenen zonder focus te verliezen
+    const wasDone = poulesFlag; poulesFlag = pl.v.kind === 'poule' && poulesDone(pl);
+    if (poulesFlag !== wasDone) renderSchema(); else updateWin(inp, g);
+  });
+}
+let poulesFlag = false;
+function updateWin(inp, g) {
+  const game = inp.closest('.game'), sides = game.querySelectorAll('.side');
+  sides[0].classList.toggle('win', done(g) && g.sg > g.sr); sides[1].classList.toggle('win', done(g) && g.sr > g.sg);
+}
+
+// ---------- Stand ----------
+function table(rows, nameOf, title) {
+  const total = rows.reduce((a, s) => a + s.saldo, 0);
+  return `<div class="card"><h3>${title}</h3><table><thead><tr><th class="n">#&nbsp; ${S.plan.mode === 'hussel' ? 'Speler' : 'Team'}</th><th>Gesp.</th><th>Pnt</th><th class="hide-s">Voor</th><th class="hide-s">Tegen</th><th>Saldo</th></tr></thead><tbody>
+  ${rows.map((s, i) => `<tr class="${i === 0 && s.gs ? 'top1' : ''}"><td class="n"><span class="pl" style="font-family:'Russo One';display:inline-block;min-width:28px">${s.tie ? '=' : i + 1}</span> ${esc(nameOf(s.id))}</td><td>${s.gs}</td><td><b>${s.pts}</b></td><td class="hide-s">${s.voor}</td><td class="hide-s">${s.tegen}</td><td class="saldo">${s.saldo > 0 ? '+' : ''}${s.saldo}</td></tr>`).join('')}
+  </tbody></table>${S.plan.mode === 'team' ? `<p class="hint">Controle doelsaldo: som = ${total} ${total === 0 ? '<span class="ok">✓</span>' : '<span class="bad">klopt niet</span>'}</p>` : ''}</div>`;
+}
+function renderStand() {
+  const el = $('#stand'), pl = S.plan;
+  if (!pl) { el.innerHTML = `<div class="card empty">Kies eerst een opzet bij <a href="#opzet">Opzet</a>.</div>`; return; }
+  const played = pl.slots.flat().filter(done).length, all = pl.slots.flat().length;
+  let html = `<h2>Stand</h2><p class="hint" style="margin-bottom:12px">${played} van ${all} wedstrijden gespeeld.</p>`;
+  const tn = i => pl.teams[i].name;
+  let text = '';
+  if (pl.mode === 'hussel') {
+    const ms = pl.slots.flat().map(g => ({ a: g.geel, b: g.rood, sa: g.sg, sb: g.sr }));
+    const rows = CM.standings(pl.players.map((_, i) => i), ms, false);
+    html += table(rows, i => pl.players[i], 'Stand per speler');
+    text = rows.map((s, i) => `${i + 1}. ${pl.players[s.id]} – ${s.pts} pnt, saldo ${s.saldo}`).join('\n');
+  } else if (pl.v.kind === 'poule') {
+    for (const p of [0, 1]) { const r = pouleTable(pl, p); html += table(r, tn, `<span class="dot d-${p ? 'rood' : 'blauw'}"></span>Poule ${p ? 'Rode' : 'Blauwe'} baan`); text += `Poule ${p ? 'Rode' : 'Blauwe'} baan\n` + r.map((s, i) => `${i + 1}. ${tn(s.id)} – ${s.pts} pnt, saldo ${s.saldo}`).join('\n') + '\n\n'; }
+    const totals = CM.standings(pl.teams.map((_, i) => i), teamMatches(pl), false), pos = Object.fromEntries(totals.map((s, i) => [s.id, i]));
+    if (pl.v.fin) {
+      const fins = pl.slots.flat().filter(g => g.phase === 'final').sort((a, b) => a.rank - b.rank);
+      const items = [];
+      for (const g of fins) {
+        const r = resolved(pl, g);
+        if (r.geel == null || !done(g)) { items.push([2 * g.rank - 1, '…'], [2 * g.rank, '…']); continue; }
+        let w = g.sg > g.sr ? r.geel : g.sr > g.sg ? r.rood : (pos[r.geel] < pos[r.rood] ? r.geel : r.rood);
+        const l = w === r.geel ? r.rood : r.geel;
+        items.push([2 * g.rank - 1, tn(w)], [2 * g.rank, tn(l)]);
+      }
+      html += `<div class="card"><h3>Eindrangschikking na finales</h3><ol class="final-list">${items.map(([p, n]) => `<li><b>${p}.</b><span>${esc(n)}</span></li>`).join('')}</ol><p class="hint">Winnaar van de finale om plaats 1 en 2 wordt eerste, enzovoort. Bij een gelijkspel in een finale beslist de totaalstand.</p></div>`;
+      text += 'Eindrangschikking\n' + items.map(([p, n]) => `${p}. ${n}`).join('\n');
+    } else html += table(totals, tn, 'Totaalstand beide poules');
+  } else {
+    const rows = CM.standings(pl.teams.map((_, i) => i), teamMatches(pl));
+    html += table(rows, tn, 'Stand');
+    text = rows.map((s, i) => `${i + 1}. ${tn(s.id)} – ${s.pts} pnt, saldo ${s.saldo}`).join('\n');
+  }
+  html += `<div class="card"><h3>Zo wordt de winnaar bepaald</h3><p>Winst 3 punten, gelijk 1, verlies 0. Bij gelijke punten beslist het <b>doelsaldo</b> (stenenpunten voor min tegen), dan het <b>totaal gescoorde stenenpunten</b>, dan het <b>onderlinge resultaat</b>.${pl.mode === 'hussel' ? ' In de husselvorm krijgt elke speler de punten van zijn team in die ronde.' : ''}</p>
+    <div class="actions"><button id="copy">Kopieer stand</button><span id="copied" class="hint"></span></div></div>`;
+  el.innerHTML = html;
+  $('#copy').onclick = async () => { try { await navigator.clipboard.writeText('Curling Montfoort – stand\n\n' + text); $('#copied').textContent = 'Gekopieerd'; } catch (e) { $('#copied').textContent = 'Kopiëren lukt hier niet'; } };
+}
+
+// ---------- startscherm ----------
+document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b.dataset.role; save(); renderNav(); go(S.role === 'speler' ? 'snel' : 'opzet'); });
+
+// ---------- regels in 1 minuut ----------
+{
+  const box = $('#qcards'), cards = [...box.children];
+  const dots = () => { const i = Math.round(box.scrollLeft / (cards[0].offsetWidth + 12)); $('#q-dots').innerHTML = cards.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); return i; };
+  box.addEventListener('scroll', () => requestAnimationFrame(dots), { passive: true });
+  setTimeout(() => window.cmSwooshWatch(box));
+  const to = d => { const i = Math.max(0, Math.min(cards.length - 1, dots() + d)); box.scrollTo({ left: cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' }); };
+  $('#q-prev').onclick = () => { window.cmSwooshNow(box, 'prev'); to(-1); }; $('#q-next').onclick = () => { window.cmSwooshNow(box, 'next'); to(1); };
+  dots();
+}
+
+// ---------- scorehulp ----------
+let step = { s: 'who' }, flash = '', tick = 0, pose = 'bezem';
+const H = () => { S.hulp = S.hulp || { cur: 'vrij', games: {}, dur: 20 }; return S.hulp; };
+const hg = k => { const h = H(); return h.games[k] = h.games[k] || { b: [], acc: 0, since: null }; };
+const CN = { g: 'Geel', r: 'Rood' };
+
+function calcBeurten(bs) {
+  let g = 0, r = 0, starter = 'g';
+  const log = bs.map(b => {
+    let to = null, pts = 0, next = starter;
+    if (b.t === 'win') { to = b.c; pts = b.n + 1; next = b.c; }
+    else if (b.t === 'roller') { to = b.c === 'g' ? 'r' : 'g'; pts = b.s === 4 ? 4 : 2; next = b.c; }
+    if (to === 'g') g += pts; if (to === 'r') r += pts;
+    const e = { ...b, starter, to, pts }; starter = next; return e;
+  });
+  return { g, r, starter, log };
+}
+function gameList() {
+  const pl = S.plan; if (!pl) return [];
+  return pl.slots.flatMap((sl, i) => sl.map(g => ({ g, i }))).filter(({ g }) => pl.mode === 'hussel' || resolved(pl, g).geel != null);
+}
+function sideNames(k) {
+  const pl = S.plan;
+  if (k === 'vrij' || !pl) return { g: 'Geel', r: 'Rood', gs: '', rs: '' };
+  const g = pl.slots.flat().find(x => 'g' + x.id === k); if (!g) return { g: 'Geel', r: 'Rood', gs: '', rs: '' };
+  if (pl.mode === 'hussel') return { g: 'Team geel', r: 'Team rood', gs: g.geel.map(p => pl.players[p]).join(', '), rs: g.rood.map(p => pl.players[p]).join(', ') };
+  const rr = resolved(pl, g); return { g: pl.teams[rr.geel].name, r: pl.teams[rr.rood].name, gs: '', rs: '' };
+}
+const curGame = () => { const k = H().cur; return k === 'vrij' || !S.plan ? null : S.plan.slots.flat().find(x => 'g' + x.id === k) || null; };
+const durMin = () => curGame() ? S.plan.v.dur : H().dur;
+const mmss = ms => { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+const left = st => durMin() * 60000 - (st.acc + (st.since ? Date.now() - st.since : 0));
+
+function renderScore() {
+  const h = H();
+  if (h.cur !== 'vrij' && !curGame()) h.cur = 'vrij';
+  const k = h.cur, st = hg(k), nm = sideNames(k), c = calcBeurten(st.b), game = curGame();
+  const games = gameList();
+  const picker = games.length ? `<select class="picker" id="pick" aria-label="Wedstrijd kiezen"><option value="vrij">Vrij spelen (zonder schema)</option>${games.map(({ g, i }) => {
+    const n = sideNames('g' + g.id); return `<option value="g${g.id}" ${k === 'g' + g.id ? 'selected' : ''}>${done(g) ? '✓ ' : ''}${S.plan.mode === 'hussel' ? 'Speelronde' : 'Ronde'} ${i + 1} · ${laneName(g.lane)} · ${esc(n.g)} – ${esc(n.r)}</option>`; }).join('')}</select>` : '';
+  let ask = '';
+  if (step.s === 'who') ask = `<h3>Beurt ${st.b.length + 1}: wie ligt het dichtst bij?</h3><div class="opts">
+      <button class="g" data-a="win-g"><span class="mini g"></span>${esc(nm.g)}</button><button class="r" data-a="win-r"><span class="mini r"></span>${esc(nm.r)}</button>
+      <button data-a="zero">Nulscore<small>niemand, of even ver</small></button><button data-a="roller">Roller<small>steen rolde of kantelde</small></button></div>`;
+  else if (step.s === 'n') ask = `<h3>Hoeveel ${step.c === 'g' ? 'gele' : 'rode'} stenen liggen op rij het dichtst bij?</h3><div class="opts">${[1, 2, 3, 4].map(n => `<button class="${step.c}" data-a="n-${n}">${n} ${n === 1 ? 'steen' : 'stenen'}<small>${n + 1} punten</small></button>`).join('')}</div><div class="actions"><button data-a="back">‹ Terug</button></div>`;
+  else if (step.s === 'rc') ask = `<h3>Wie gooide de roller?</h3><div class="opts"><button class="g" data-a="rc-g"><span class="mini g"></span>${esc(nm.g)}</button><button class="r" data-a="rc-r"><span class="mini r"></span>${esc(nm.r)}</button></div><div class="actions"><button data-a="back">‹ Terug</button></div>`;
+  else if (step.s === 'rs') ask = `<h3>Met welke steen van ${esc(nm[step.c])}?</h3><div class="opts"><button data-a="rs-1">1e, 2e of 3e steen<small>tegenpartij 2 punten</small></button><button data-a="rs-4">4e (laatste) steen<small>tegenpartij 4 punten</small></button></div><div class="actions"><button data-a="back">‹ Terug</button></div>`;
+  const ms = left(st), over = ms <= 0;
+  $('#score').innerHTML = `<div class="card"><h2>Scorehulp</h2>${picker}
+    <div class="board">
+      <div class="tm g"><div class="who"><span class="mini g"></span><span>${esc(nm.g)}${nm.gs ? `<small>${esc(nm.gs)}</small>` : ''}</span></div><div class="pts">${c.g}</div></div>
+      <div class="tm r"><div class="who"><span class="mini r"></span><span>${esc(nm.r)}${nm.rs ? `<small>${esc(nm.rs)}</small>` : ''}</span></div><div class="pts">${c.r}</div></div>
+    </div>
+    <div class="coach"><img src="img/${pose}.webp" alt=""><div class="bubble">${flash || (st.b.length ? 'Tik na elke beurt wie het dichtst bij lag. Ik tel mee.' : 'Speel de eerste beurt. Daarna tik je hieronder wie het dichtst bij lag, en ik tel mee.')}</div></div>
+    <div class="next" style="margin-top:10px"><span class="mini ${c.starter}"></span>${esc(nm[c.starter])} begint beurt ${st.b.length + 1}</div>
+    <div class="timer ${over ? 'over' : ''}"><span class="clock" id="clock">${mmss(ms)}</span>
+      ${st.since || st.acc ? `<button data-a="tstart">${st.since ? 'Pauze' : 'Verder'}</button><button data-a="treset">Reset</button>` : `${game ? '' : '<button class="sq" data-a="dmin" aria-label="Minuut minder">−</button><button class="sq" data-a="dplus" aria-label="Minuut meer">+</button>'}<button data-a="tstart">Start tijd</button>`}
+      <span class="tmsg" id="tmsg">${over ? 'Tijd om: maak deze beurt nog af.' : ''}</span></div>
+    <div class="ask">${ask}</div>
+    ${st.b.length ? `<h3 style="margin-top:16px">Beurten</h3><ul class="log">${c.log.map((e, i) => `<li><span>${i + 1}. ${e.t === 'zero' ? 'Nulscore' : e.t === 'roller' ? `Roller ${esc(nm[e.c])}` : `${esc(nm[e.c])}, ${e.n} op rij`}</span><span>${e.to ? `${esc(nm[e.to])} +${e.pts}` : '0'}</span></li>`).reverse().join('')}</ul>
+      <div class="actions"><button data-a="undo">Laatste beurt ongedaan maken</button></div>` : ''}
+    ${game ? `<div class="actions"><button class="primary" data-a="save" ${st.b.length ? '' : 'disabled'}>Uitslag in schema zetten (${c.g} – ${c.r})</button><a class="btn" href="#schema">Naar schema</a></div>${done(game) ? `<p class="hint">In het schema staat nu ${game.sg} – ${game.sr}.</p>` : ''}` : `<div class="actions"><button data-a="new" ${st.b.length ? '' : 'disabled'}>Nieuwe wedstrijd</button></div>`}
+  </div>`;
+  const pk = $('#pick'); if (pk) pk.onchange = () => { H().cur = pk.value; step = { s: 'who' }; flash = ''; pose = 'bezem'; save(); renderScore(); };
+  $('#score').querySelectorAll('[data-a]').forEach(b => b.onclick = () => act(b.dataset.a));
+  clearInterval(tick);
+  if (st.since) tick = setInterval(() => {
+    if (view() !== 'score') return clearInterval(tick);
+    const m = left(st), cl = $('#clock'); if (!cl) return;
+    cl.textContent = mmss(m);
+    if (m <= 0 && !cl.parentNode.classList.contains('over')) { cl.parentNode.classList.add('over'); $('#tmsg').textContent = 'Tijd om: maak deze beurt nog af.'; }
+  }, 500);
+}
+
+function act(a) {
+  const h = H(), st = hg(h.cur), nm = sideNames(h.cur);
+  const add = b => {
+    st.b.push(b); const c = calcBeurten(st.b), e = c.log[c.log.length - 1];
+    flash = e.t === 'win' ? `Mooi! ${esc(nm[e.to])} krijgt ${e.pts} punten.` : e.t === 'roller' ? `Roller! ${esc(nm[e.to])} krijgt ${e.pts} strafpunten, ${esc(nm[e.c])} begint.` : 'Nulscore: niemand krijgt punten. Hetzelfde team begint opnieuw.';
+    pose = e.t === 'win' ? 'juicht' : e.t === 'roller' ? 'uitleg' : 'meet';
+    step = { s: 'who' }; save();
+  };
+  if (a.startsWith('win-')) step = { s: 'n', c: a[4] };
+  else if (a.startsWith('n-')) add({ t: 'win', c: step.c, n: +a.slice(2) });
+  else if (a === 'zero') add({ t: 'zero' });
+  else if (a === 'roller') step = { s: 'rc' };
+  else if (a.startsWith('rc-')) step = { s: 'rs', c: a[3] };
+  else if (a.startsWith('rs-')) add({ t: 'roller', c: step.c, s: +a.slice(3) });
+  else if (a === 'back') step = { s: 'who' };
+  else if (a === 'undo') { st.b.pop(); flash = 'Laatste beurt is weggehaald.'; pose = 'uitleg'; step = { s: 'who' }; save(); }
+  else if (a === 'tstart') { if (st.since) { st.acc += Date.now() - st.since; st.since = null; } else st.since = Date.now(); save(); }
+  else if (a === 'treset') { st.acc = 0; st.since = null; save(); }
+  else if (a === 'dmin') { h.dur = Math.max(5, h.dur - 1); save(); }
+  else if (a === 'dplus') { h.dur = Math.min(60, h.dur + 1); save(); }
+  else if (a === 'new') { h.games.vrij = { b: [], acc: 0, since: null }; flash = ''; save(); }
+  else if (a === 'save') { const g = curGame(), c = calcBeurten(st.b); g.sg = c.g; g.sr = c.r; flash = 'Uitslag staat in het schema.'; pose = 'juicht'; save(); renderNav(); }
+  renderScore();
+}
+
+// ---------- navigatie ----------
+const NAV = { speler: [['snel', 'Snelstart-regels'], ['regels', 'Complete spelregels']], leider: [['opzet', 'Opzet'], ['teams', 'Teams'], ['schema', 'Schema'], ['stand', 'Stand'], ['regels', 'Regels']] };
+function renderNav() {
+  const pl = S.plan, left = pl ? pl.slots.flat().filter(g => !done(g)).length : 0;
+  $('#nav').innerHTML = (NAV[S.role] || []).map(([v, n]) => `<a href="#${v}" data-v="${v}">${n}${v === 'schema' && pl && left ? `<span>${left}</span>` : ''}</a>`).join('');
+  $('#sub').textContent = view() === 'start' ? '' : S.role === 'leider' ? 'Toernooi · schema en stand' : S.role === 'speler' ? 'Speluitleg' : 'Jouw virtuele spelleider en toernooi';
+  $('#sub').hidden = !$('#sub').textContent;
+  const v = view(); document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+}
+const VIEWS = ['start', 'snel', 'score', 'regels', 'opzet', 'teams', 'schema', 'stand'];
+function view() { const h = location.hash.slice(1); if (VIEWS.includes(h)) return h; if (/^r-/.test(h)) return 'regels'; return 'start'; }
+function go(v) { if (location.hash !== '#' + v) location.hash = v; else show(); }
+function show() {
+  const v = view();
+  document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  document.querySelectorAll('#nav a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'stand') renderStand(); if (v === 'schema') renderSchema(); if (v === 'teams') renderTeams(); if (v === 'score') renderScore(); if (v === 'snel') $('#qcards').dispatchEvent(new Event('scroll'));
+  $('#nav').style.display = v === 'start' ? 'none' : '';
+  document.querySelector('header').classList.toggle('nonav', v === 'start');
+  renderNav();
+  if (!/^#r-/.test(location.hash)) window.scrollTo(0, 0);
+}
+function render() { renderOpzet(); renderNav(); poulesFlag = S.plan && S.plan.v.kind === 'poule' && poulesDone(S.plan); show(); }
+
+$('#minus').onclick = () => { S.np = Math.max(2, P() - 1); save(); renderOpzet(); };
+$('#plus').onclick = () => { S.np = Math.min(40, P() + 1); save(); renderOpzet(); };
+$('#np').onchange = e => { S.np = Math.max(2, Math.min(40, +e.target.value || 2)); save(); renderOpzet(); };
+let nt; $('#names').oninput = e => { S.names = e.target.value; save(); clearTimeout(nt); nt = setTimeout(renderOpzet, 350); };
+$('#start').onchange = e => { S.start = e.target.value || '19:00'; save(); };
+document.querySelectorAll('#lanes button').forEach(b => b.onclick = () => { S.lanes = +b.dataset.l; save(); renderOpzet(); });
+document.querySelectorAll('#mins button').forEach(b => b.onclick = () => { S.mins = +b.dataset.m; save(); renderOpzet(); });
+$('#reset').onclick = () => {
+  if (hasScores() && S.confirm !== 'reset') { S.confirm = 'reset'; $('#reset').textContent = 'Zeker weten? Klik nogmaals om alles te wissen'; return; }
+  S = { np: 12, names: '', lanes: 1, mins: 60, start: '19:00', plan: null, confirm: null, role: S.role }; save(); $('#reset').textContent = 'Nieuw toernooi (alles wissen)'; render();
+};
+
+// ---------- geluiden ----------
+let actx = null;
+const audio = () => { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); return actx; };
+// zachte swoosh bij swipen: 'next' iets hoger en van rechts naar links, 'prev' iets lager en van links naar rechts
+window.cmSwoosh = dir => {
+  return; // swipegeluid uitgezet op verzoek
+  if (dir !== 'next' && dir !== 'prev') return;
+  try {
+    audio();
+    const t = actx.currentTime, len = .38, n = Math.floor(actx.sampleRate * len);
+    const buf = actx.createBuffer(1, n, actx.sampleRate), d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const f = actx.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = 1.4;
+    const next = dir === 'next';
+    f.frequency.setValueAtTime(next ? 700 : 1600, t); f.frequency.exponentialRampToValueAtTime(next ? 2600 : 500, t + len);
+    const g = actx.createGain(); g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(.22, t + .09); g.gain.exponentialRampToValueAtTime(.0001, t + len);
+    let out = g;
+    if (actx.createStereoPanner) { const p = actx.createStereoPanner(); p.pan.setValueAtTime(next ? .6 : -.6, t); p.pan.linearRampToValueAtTime(next ? -.6 : .6, t + len); g.connect(p); out = p; }
+    src.connect(f).connect(g); out.connect(actx.destination); src.start(t); src.stop(t + len);
+  } catch (err) {}
+};
+let unlocked = false;
+const unlock = () => { try { const a = audio(); if (!unlocked) { const b = a.createBuffer(1, 1, 22050), s = a.createBufferSource(); s.buffer = b; s.connect(a.destination); s.start(0); unlocked = true; } } catch (err) {} };
+['pointerdown', 'touchstart', 'touchend', 'click'].forEach(ev => document.addEventListener(ev, unlock, { passive: true, capture: true }));
+// klikje: heel korte, gedempte tik (ruisstootje met snelle demping)
+let clickBuf = null;
+document.addEventListener('pointerdown', e => {
+  if (!e.target.closest('button,.btn,.toc a,nav a,summary,select')) return;
+  try {
+    const a = audio(), t = a.currentTime;
+    if (!clickBuf) {
+      const n = Math.floor(a.sampleRate * .012); clickBuf = a.createBuffer(1, n, a.sampleRate); const d = clickBuf.getChannelData(0);
+      for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 6);
+    }
+    const src = a.createBufferSource(); src.buffer = clickBuf;
+    const hp = a.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 1800;
+    const g = a.createGain(); g.gain.value = .55;
+    src.connect(hp).connect(g).connect(a.destination); src.start(t);
+  } catch (err) {}
+}, { passive: true });
+
+// swoosh direct bij het begin van een swipe, ook bij snel heen en weer swipen
+window.cmSwooshWatch = box => {
+  let sx = 0, sy = 0, fired = true, lastX = box.scrollLeft, lastDir = 0, idle;
+  box._quiet = 0;
+  box.addEventListener('touchstart', e => { const t = e.touches[0]; sx = t.clientX; sy = t.clientY; fired = false; box._quiet = Date.now() + 100000; }, { passive: true });
+  box.addEventListener('touchmove', e => {
+    if (fired) return; const t = e.touches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy)) { fired = true; window.cmSwoosh(dx < 0 ? 'next' : 'prev'); }
+  }, { passive: true });
+  const endTouch = () => { box._quiet = Date.now() + 700; };
+  box.addEventListener('touchend', endTouch, { passive: true }); box.addEventListener('touchcancel', endTouch, { passive: true });
+  // muis/trackpad: op scroll, ook bij omkeren van richting
+  box.addEventListener('scroll', () => {
+    const x = box.scrollLeft, dx = x - lastX; lastX = x;
+    if (Date.now() < box._quiet || Math.abs(dx) < 1) return;
+    const dir = dx > 0 ? 1 : -1;
+    if (dir !== lastDir) { lastDir = dir; window.cmSwoosh(dir > 0 ? 'next' : 'prev'); }
+    clearTimeout(idle); idle = setTimeout(() => { lastDir = 0; }, 160);
+  }, { passive: true });
+};
+// voor de pijltjesknoppen: direct geluid, en de scroll erna niet nog eens laten klinken
+window.cmSwooshNow = (box, dir) => { box._quiet = Date.now() + 700; window.cmSwoosh(dir); };
+
+window.addEventListener('hashchange', show);
+render();
+}
+</script>
+<script>
+{
+// ---------- Telling: geanimeerde voorbeelden ----------
+const R = 100, SR = 13, NS = 'http://www.w3.org/2000/svg';
+const Y = (x, y) => ({ c: 'g', x, y }), Rd = (x, y) => ({ c: 'r', x, y });
+// stenen per voorbeeld in werpvolgorde (geel, rood, geel, ...)
+const SC = [
+  { t: 'Geel ligt het dichtst bij: 2 punten', s: [Y(70, 60), Rd(95, -10), Y(-100, 70), Rd(-40, 30), Y(-80, -95), Rd(30, -112), Y(14, -10), Rd(110, 40)] },
+  { t: 'Drie rode stenen op rij: 4 punten', s: [Y(55, 40), Rd(-20, 85), Y(78, -58), Rd(-45, -25), Y(100, 90), Rd(30, -20), Y(-112, -10), Rd(-8, 12)] },
+  { t: 'Geel onderbreekt de reeks: rood 2 punten', s: [Y(-30, -30), Rd(-60, 20), Y(10, -70), Rd(85, -30), Y(-75, 72), Rd(-20, 115), Y(105, 60), Rd(20, 25)] },
+  { t: 'Vier gele stenen op rij: maximaal 5 punten', s: [Y(-10, 40), Rd(50, -35), Y(18, -28), Rd(-55, -50), Y(-22, -6), Rd(75, 55), Y(5, 8), Rd(-112, 0)] },
+  { t: 'Steen op de rand: telt hij mee?', s: [Y(50, 60), Rd(-30, 85), Y(-115, -30), Rd(110, -60), Y(0, -95), Rd(-99, 25), Y(-90, -95), Rd(60, 105)], edge: true },
+  { t: 'Precies even ver: nulscore', s: [Y(0, 70), Rd(0, -70), Y(100, 80), Rd(-100, -80), Y(-105, 60), Rd(105, -50), Y(30, 0), Rd(-30, 0)] },
+  { t: 'Geen steen in de cirkel: nulscore', s: [Y(0, -118), Rd(115, -20), Y(-112, 30), Rd(-95, -82), Y(96, 86), Rd(42, 112), Y(-62, 106), Rd(82, -96)] },
+  { t: 'Probeer het zelf: sleep de stenen', s: [-105, -75, -45, -15, 15, 45, 75, 105].map((x, i) => ({ c: i % 2 ? 'r' : 'g', x, y: 132 })), free: true }
+];
+let cur = 0, raf = 0, pos = [];
+const box = document.getElementById('sccards');
+box.innerHTML = SC.map((sc, i) => `<div class="qc sc" data-i="${i}"><div class="sc-title">${sc.t}</div><div class="ice"><svg class="hs" viewBox="-130 -135 260 290" role="img" aria-label="House met stenen"></svg></div><div class="result" aria-live="polite"></div></div>`).join('');
+const cards = [...box.children], svgs = cards.map(c => c.querySelector('svg')), ress = cards.map(c => c.querySelector('.result'));
+let svg = svgs[0];
+const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
+
+function score(st) {
+  const v = st.map((s, i) => ({ ...s, i, d: Math.hypot(s.x, s.y) })).filter(s => s.d <= R).sort((a, b) => a.d - b.d);
+  if (!v.length) return { zero: 'geen', v };
+  if (v.length > 1 && v[0].c !== v[1].c && Math.abs(v[0].d - v[1].d) < 1) return { zero: 'gelijk', v };
+  let n = 1; while (n < v.length && v[n].c === v[0].c) n++;
+  return { c: v[0].c, n, pts: n + 1, v };
+}
+const nm = c => c === 'g' ? '<b class="g">Geel</b>' : '<b class="r">Rood</b>';
+function resultText(r, sc) {
+  if (r.zero === 'geen') return 'Geen enkele steen ligt voor meer dan de helft in de cirkel. <b>Nulscore</b>: niemand krijgt punten, hetzelfde team begint de volgende beurt.';
+  if (r.zero) return 'De dichtstbijzijnde gele en rode steen liggen precies even ver van het midden. <b>Nulscore</b>: niemand krijgt punten, hetzelfde team begint opnieuw.';
+  const parts = r.n === 1 ? 'alleen de winnende steen' : ['2', ...Array(r.n - 1).fill('1')].join(' + ');
+  const other = r.c === 'g' ? 'rood' : 'geel';
+  let t = `${nm(r.c)} wint de beurt: <b>${r.pts} punten</b> (${parts}). ${nm(r.c)} begint de volgende beurt, ${other} krijgt de laatste steen.`;
+  if (sc.edge) t = 'De gele steen bovenaan telt mee, de rode links niet. ' + `${nm(r.c)} wint: <b>${r.pts} punten</b>.`;
+  return t;
+}
+
+function drawHouse() {
+  svg.innerHTML = '';
+  el('rect', { x: -130, y: -135, width: 260, height: 290, fill: 'transparent' });
+  [[R, '#0A4A9E'], [72, '#fff'], [48, '#E41B23'], [18, '#fff']].forEach(([r, f]) => el('circle', { r, fill: f }));
+  el('line', { x1: -125, y1: 0, x2: 125, y2: 0, stroke: '#8aa3c4', 'stroke-width': .8, 'stroke-dasharray': '3 3' });
+  el('line', { x1: 0, y1: -130, x2: 0, y2: 150, stroke: '#8aa3c4', 'stroke-width': .8, 'stroke-dasharray': '3 3' });
+}
+function stone(s, i, cls = '') {
+  const g = el('g', { class: 'stone ' + cls, transform: `translate(${s.x} ${s.y})`, 'data-i': i });
+  el('circle', { class: 'body', r: SR - 2, fill: s.c === 'g' ? '#F2B705' : '#E41B23', stroke: '#6b7186', 'stroke-width': 4 }, g);
+  return g;
+}
+function drawStones(st, showMeasure) {
+  drawHouse();
+  const r = score(st);
+  const valid = new Set(r.v.map(s => s.i));
+  if (showMeasure && r.v.length) {
+    const cnt = r.zero ? 0 : r.n;
+    r.v.forEach((s, k) => {
+      if (k > cnt + 0 && !r.zero) return;
+      const counted = k < cnt, breaker = !r.zero && k === cnt;
+      if (r.zero === 'gelijk' && k > 1) return;
+      el('line', { x1: 0, y1: 0, x2: s.x, y2: s.y, stroke: counted ? (s.c === 'g' ? '#b08400' : '#E41B23') : '#4a5066', 'stroke-width': counted ? 2.2 : 1.4, 'stroke-dasharray': counted ? '' : '4 3' });
+      void breaker;
+    });
+  }
+  st.forEach((s, i) => stone(s, i, svg === svgs[SC.findIndex(x => x.free)] ? 'drag' : (showMeasure && !valid.has(i) ? 'out' : '')));
+  if (showMeasure && !r.zero) r.v.slice(0, r.n + 1).forEach((s, k) => {
+    const lx = s.x + (s.x >= 0 ? 17 : -17), ly = s.y - 15;
+    el('circle', { cx: lx, cy: ly, r: 7, fill: k < r.n ? '#001A5E' : '#fff', stroke: '#001A5E', 'stroke-width': 1.2 });
+    const t = el('text', { x: lx, y: ly, class: 'lbl', fill: k < r.n ? '#fff' : '#001A5E' }); t.textContent = k < r.n ? (k === 0 ? '2' : '+1') : '×';
+  });
+  return r;
+}
+
+function finalState(i) {
+  svg = svgs[i]; const sc = SC[i];
+  if (sc.free) { drawStones(sc.s.map(s => ({ ...s })), true); ress[i].innerHTML = 'Sleep de stenen in het house; de telling verandert direct mee.'; }
+  else ress[i].innerHTML = resultText(drawStones(sc.s, true), sc);
+}
+function play(i = cur) {
+  cancelAnimationFrame(raf);
+  if (cur !== i) finalState(cur);
+  cur = i; svg = svgs[i];
+  const sc = SC[i], res = ress[i];
+  document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  pos = sc.s.map(s => ({ ...s }));
+  if (sc.free) { drawStones(pos, true); res.innerHTML = 'Sleep de stenen in het house; de telling verandert direct mee.'; return; }
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { res.innerHTML = resultText(drawStones(pos, true), sc); return; }
+  res.innerHTML = 'Kijk mee: de stenen worden om en om gegooid…';
+  const t0 = performance.now(), STEP = 380, DUR = 650;
+  const tick = now => {
+    svg = svgs[i];
+    const t = now - t0;
+    const frame = sc.s.map((s, k) => {
+      const p = Math.min(1, Math.max(0, (t - k * STEP) / DUR)), e = 1 - (1 - p) ** 3;
+      return p <= 0 ? null : { c: s.c, x: s.x * e, y: 150 + (s.y - 150) * e };
+    }).filter(Boolean);
+    drawHouse(); frame.forEach((s, k) => stone(s, k));
+    if (t < (sc.s.length - 1) * STEP + DUR + 250) raf = requestAnimationFrame(tick);
+    else res.innerHTML = resultText(drawStones(pos, true), sc);
+  };
+  raf = requestAnimationFrame(tick);
+}
+function liveText() { return resultText(score(pos), {}); }
+
+// slepen in "probeer zelf" (laatste kaart)
+let drag = null;
+const fi = SC.findIndex(s => s.free), fsvg = svgs[fi];
+const pt = e => { const m = fsvg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return { x: Math.max(-120, Math.min(120, p.x)), y: Math.max(-125, Math.min(142, p.y)) }; };
+fsvg.parentNode.classList.add('nodrag');
+fsvg.addEventListener('pointerdown', e => {
+  const g = e.target.closest('.stone'); if (!g) return;
+  if (cur !== fi) { cur = fi; pos = SC[fi].s.map(s => ({ ...s })); }
+  drag = +g.dataset.i; fsvg.setPointerCapture(e.pointerId); e.preventDefault();
+});
+fsvg.addEventListener('pointermove', e => {
+  if (drag == null) return;
+  svg = fsvg; const p = pt(e); pos[drag].x = p.x; pos[drag].y = p.y;
+  drawStones(pos, true); ress[fi].innerHTML = liveText();
+});
+const end = () => { drag = null; };
+fsvg.addEventListener('pointerup', end); fsvg.addEventListener('pointercancel', end);
+
+// swipen tussen voorbeelden, zoals de snelstart-kaartjes
+const active = () => Math.max(0, Math.min(cards.length - 1, Math.round(box.scrollLeft / (cards[0].offsetWidth + 12))));
+let st = 0;
+box.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const i = active(); if (i !== cur && !started) cur = i; if (i !== cur && started) play(i); else document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); }, 140); }, { passive: true });
+window.cmSwooshWatch && window.cmSwooshWatch(box);
+const goTo = i => box.scrollTo({ left: cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
+document.getElementById('sc-prev').onclick = () => { window.cmSwooshNow(box, 'prev'); goTo(Math.max(0, active() - 1)); };
+document.getElementById('sc-next').onclick = () => { window.cmSwooshNow(box, 'next'); goTo(Math.min(cards.length - 1, active() + 1)); };
+document.getElementById('sc-play').onclick = () => play(active());
+
+// werpen: schuiven vs roller
+document.getElementById('th-play').onclick = () => {
+  const box = document.querySelector('.throws');
+  box.classList.remove('play'); void box.offsetWidth; box.classList.add('play');
+};
+
+// start de animatie zodra de telling in beeld komt
+let started = false;
+SC.forEach((_, i) => finalState(i));
+document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('');
+const io = new IntersectionObserver(es => { if (!started && es.some(x => x.isIntersecting)) { started = true; play(active()); } }, { threshold: .3 });
+io.observe(box);
+}
+
+</script>
+</body>
+</html>

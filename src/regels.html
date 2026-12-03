@@ -1,0 +1,72 @@
+  <section id="v-regels">
+    <div class="card hero">
+      <h2>Spelregels</h2>
+      <p>Schuif om en om je stenen naar het house. <b>Dichtst bij het midden wint de beurt.</b></p>
+      <div class="safety"><b>Veilig</b> · Niet op de baan lopen. Stenen terugdragen, niet schuiven.</div>
+      <div class="toc"><a href="#r-telling">Telling</a><a href="#r-werpen">Werpen</a><a href="#r-volgorde">Wie begint</a><a href="#r-roller">Roller</a></div>
+    </div>
+
+    <div class="card" id="r-telling">
+      <h2>Telling</h2>
+      <p><b>Winnende steen 2 punten, elke volgende steen op rij +1.</b> Een steen telt als hij voor meer dan de helft in de blauwe cirkel ligt.</p>
+      <div class="qcards" id="sccards"></div>
+      <div class="qnav"><button id="sc-prev" aria-label="Vorig voorbeeld">‹</button><div class="sc-dots" id="sc-dots"></div><button id="sc-next" aria-label="Volgend voorbeeld">›</button></div>
+      <div class="actions"><button id="sc-play">Opnieuw afspelen</button></div>
+      <details><summary>Meer uitleg</summary>
+        <ul class="rules">
+          <li>Alleen het team met de dichtstbijzijnde steen krijgt punten.</li>
+          <li>Tel door zolang er geen steen van de andere kleur tussen ligt (gemeten vanaf het midden).</li>
+          <li>Maximaal 5 punten per beurt (2 + 1 + 1 + 1).</li>
+          <li><b>Nulscore</b> als er geen steen telt, of als de dichtstbijzijnde gele en rode steen precies even ver liggen.</li>
+        </ul>
+      </details>
+    </div>
+
+    <div class="card" id="r-werpen">
+      <h2>Werpen</h2>
+      <p><b>Schuiven, niet gooien.</b> Rolt of kantelt de steen, dan is het een roller.</p>
+      <div class="throws">
+        <figure><svg viewBox="0 0 300 80" class="th" aria-label="Goede worp: de steen schuift"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st good"><use href="#stone-side"/></g></svg><figcaption><span class="ok">✓</span> Goed</figcaption></figure>
+        <figure><svg viewBox="0 0 300 80" class="th" aria-label="Roller: de steen kantelt"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st bad"><use href="#stone-side"/></g><g class="x"><line x1="250" y1="12" x2="280" y2="42"/><line x1="280" y1="12" x2="250" y2="42"/></g></svg><figcaption><span class="bad">✗</span> Roller (zijkant)</figcaption></figure>
+        <figure><svg viewBox="0 0 300 110" class="th" aria-label="Roller van bovenaf: de steen valt op zijn kant en rolt door">
+          <rect x="0" y="18" width="300" height="74" fill="#F4F8FD"/><line x1="0" y1="18" x2="300" y2="18" stroke="#9fb3cf" stroke-width="2"/><line x1="0" y1="92" x2="300" y2="92" stroke="#9fb3cf" stroke-width="2"/>
+          <line x1="230" y1="18" x2="230" y2="92" stroke="#E41B23" stroke-width="2" opacity=".5"/>
+          <g class="tv-top"><circle r="17" fill="#6b7186"/><circle r="12" fill="#878da3"/><rect x="-11" y="-3" width="22" height="6" rx="3" fill="#E41B23"/><circle r="4" fill="#B5121A"/></g>
+          <g class="tv-band"><rect x="-17" y="-10" width="34" height="20" rx="6" fill="#5d6378"/><clipPath id="bandclip"><rect x="-17" y="-10" width="34" height="20" rx="6"/></clipPath><g clip-path="url(#bandclip)"><g class="tv-stripes" fill="#9aa1b6"><rect x="-30" y="-10" width="4" height="20"/><rect x="-18" y="-10" width="4" height="20"/><rect x="-6" y="-10" width="4" height="20"/><rect x="6" y="-10" width="4" height="20"/><rect x="18" y="-10" width="4" height="20"/><rect x="30" y="-10" width="4" height="20"/></g></g><rect x="-17" y="9" width="34" height="3" rx="1.5" fill="#E41B23"/></g>
+          <g class="x x2"><line x1="272" y1="24" x2="290" y2="42"/><line x1="290" y1="24" x2="272" y2="42"/></g>
+        </svg><figcaption><span class="bad">✗</span> Roller (bovenaf): de steen kantelt tijdens het schuiven op zijn kant en rolt door</figcaption></figure>
+      </div>
+      <div class="actions"><button id="th-play">Speel af</button></div>
+    </div>
+
+    <div class="card" id="r-volgorde">
+      <h2>Wie begint</h2>
+      <p><b>4 stenen per team, om en om.</b> Bij de eerste beurt van een spel begint geel. Daarna begint degene die de beurt gewonnen heeft. <b>Zijn er geen punten gescoord, dan begint degene die deze beurt ook begonnen is.</b></p>
+      <div class="order" aria-label="Werpvolgorde">
+        <span class="o g">1</span><span class="o r">2</span><span class="o g">3</span><span class="o r">4</span><span class="o g">5</span><span class="o r">6</span><span class="o g">7</span><span class="o r last">8</span>
+      </div>
+      <details><summary>Meer uitleg</summary>
+        <p class="hint">De laatste steen is een voordeel. Daarom begint de winnaar: zo krijgt de verliezer de laatste steen.</p>
+        <div class="starts">
+          <div><b>Beurt gewonnen</b><span>De winnaar begint.</span></div>
+          <div><b>Nulscore (geen punten)</b><span>Wie deze beurt begon, begint ook de volgende.</span></div>
+          <div><b>Roller</b><span>Wie de roller gooide, begint.</span></div>
+        </div>
+      </details>
+    </div>
+
+    <div class="card" id="r-roller">
+      <h2>Roller</h2>
+      <p><b>De beurt stopt meteen. De tegenpartij krijgt 2 punten</b>, of 4 als het de laatste steen van het team was.</p>
+      <details><summary>Meer uitleg</summary>
+        <table class="pen"><thead><tr><th class="n">Roller met</th><th>Punten tegenpartij</th></tr></thead>
+          <tbody><tr><td class="n">1e, 2e of 3e steen van het team</td><td><b>2</b></td></tr><tr><td class="n">4e (laatste) steen van het team</td><td><b>4</b></td></tr></tbody></table>
+        <p class="hint">Wie de roller gooide, begint de volgende beurt. Voorbeeld: rood gooit met de 2e steen een roller. Geel krijgt 2 punten, rood begint.</p>
+      </details>
+    </div>
+
+    <div class="card" id="r-tijd">
+      <h2>Tijd om?</h2>
+      <p><b>Maak de lopende beurt nog af.</b> De uitslag is het totaal van alle beurten.</p>
+    </div>
+  </section>
