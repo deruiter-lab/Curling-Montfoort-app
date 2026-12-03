@@ -138,6 +138,10 @@ document.getElementById('th-play').onclick = () => {
   box.classList.remove('play'); void box.offsetWidth; box.classList.add('play');
 };
 
+// werp-animaties starten vanzelf zodra ze in beeld komen
+{ const tb = document.querySelector('.throws'); let done = false;
+  new IntersectionObserver(es => { if (!done && es.some(x => x.isIntersecting)) { done = true; tb.classList.add('play'); } }, { threshold: .4 }).observe(tb); }
+
 // start de animatie zodra de telling in beeld komt
 let started = false;
 SC.forEach((_, i) => finalState(i));

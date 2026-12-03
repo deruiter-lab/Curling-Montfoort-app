@@ -190,6 +190,34 @@ details[open] summary::after{content:"－"}
 @keyframes tvroll{from{transform:translateX(0)}to{transform:translateX(12px)}}
 @media(prefers-reduced-motion:reduce){.play .tv-top,.play .tv-band,.play .x2{animation-duration:.01s;animation-delay:0s}.play .tv-stripes{animation:none}}
 
+/* ---- strakkere complete spelregels ---- */
+.rhead{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1 * max(4vw,14px)) 12px;padding:10px max(4vw,14px) 10px;border-bottom:1px solid var(--line)}
+.rhead h2{margin:0 0 8px}
+.rhead .toc{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding-bottom:4px;scrollbar-width:none}
+.rhead .toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;gap:6px;padding:6px 12px 6px 6px;min-height:40px;font-size:15px}
+.toc a i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--btn-line);color:light-dark(#fff,#06102c);font-size:13px}
+.rule{scroll-margin-top:128px;padding:18px}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rh h3{margin:0;font-size:22px;font-family:"Russo One",sans-serif;font-weight:400}
+.num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700}
+.key{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:15px;margin:8px 0 0;display:block}
+.split{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.rimg{width:96px;height:auto}
+.keys{margin:0;padding-left:18px;font-size:17px}.keys li{margin:6px 0}
+.throws{grid-template-columns:1fr;gap:8px}
+.throws figure{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px}
+.throws figcaption{font-size:14px;font-weight:600}
+.box{border-radius:12px;padding:12px 14px;margin-top:12px}
+.warn-box{background:light-dark(#FDE8E9,#3a1013);border-left:4px solid var(--red)}
+.warn-box table{margin:8px 0 4px}.warn-box td{white-space:normal;text-align:left;border-color:light-dark(#f3c4c7,#5a2025);padding:6px 4px;font-size:15px}
+.warn-box td:last-child{text-align:right}
+.cases{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.cases li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:baseline;background:var(--soft);border-radius:10px;padding:9px 12px;font-size:15px}
+.cases li span{color:var(--mute);font-size:14px}
+#v-regels .card{margin-bottom:12px}
+
 .welcome{display:grid;gap:12px;max-width:560px;margin:0 auto;position:relative;z-index:2;padding-top:18px;background:linear-gradient(to bottom,transparent,var(--bg) 18px)}
 .welcome h2{text-align:center}
 .choice{display:grid;gap:4px;text-align:left;padding:18px 20px;border-radius:18px;border:2px solid var(--line);background:var(--card);min-height:96px}
@@ -343,32 +371,27 @@ body.on-start main{padding-bottom:6px}
   <section id="v-score"><div id="score"></div></section>
 
   <section id="v-regels">
-    <div class="card hero">
-      <h2>Spelregels</h2>
-      <p>Schuif om en om je stenen naar het house. <b>Dichtst bij het midden wint de beurt.</b></p>
-      <div class="safety"><b>Veilig</b> · Niet op de baan lopen. Stenen terugdragen, niet schuiven.</div>
-      <div class="toc"><a href="#r-telling">Telling</a><a href="#r-werpen">Werpen</a><a href="#r-volgorde">Wie begint</a><a href="#r-roller">Roller</a></div>
+    <div class="rhead">
+      <h2>Complete spelregels</h2>
+      <div class="toc" role="navigation" aria-label="Onderdelen">
+        <a href="#r-veilig"><i>1</i>Veilig</a><a href="#r-werpen"><i>2</i>Werpen</a><a href="#r-volgorde"><i>3</i>Wie begint</a><a href="#r-telling"><i>4</i>Telling</a><a href="#r-tijd"><i>5</i>Tijd</a>
+      </div>
     </div>
 
-    <div class="card" id="r-telling">
-      <h2>Telling</h2>
-      <p><b>Winnende steen 2 punten, elke volgende steen op rij +1.</b> Een steen telt als hij voor meer dan de helft in de blauwe cirkel ligt.</p>
-      <div class="qcards" id="sccards"></div>
-      <div class="qnav"><button id="sc-prev" aria-label="Vorig voorbeeld">‹</button><div class="sc-dots" id="sc-dots"></div><button id="sc-next" aria-label="Volgend voorbeeld">›</button></div>
-      <div class="actions"><button id="sc-play">Opnieuw afspelen</button></div>
-      <details><summary>Meer uitleg</summary>
-        <ul class="rules">
-          <li>Alleen het team met de dichtstbijzijnde steen krijgt punten.</li>
-          <li>Tel door zolang er geen steen van de andere kleur tussen ligt (gemeten vanaf het midden).</li>
-          <li>Maximaal 5 punten per beurt (2 + 1 + 1 + 1).</li>
-          <li><b>Nulscore</b> als er geen steen telt, of als de dichtstbijzijnde gele en rode steen precies even ver liggen.</li>
+    <article class="card rule" id="r-veilig">
+      <div class="rh"><span class="num">1</span><h3>Veilig</h3></div>
+      <div class="split">
+        <img src="img/uitleg.webp" alt="" class="rimg" loading="lazy">
+        <ul class="keys">
+          <li><b>Niet op de baan lopen.</b> Hij kan glad zijn, zeker als het vochtig en koud is.</li>
+          <li><b>Stenen terugdragen,</b> niet terugschuiven over de baan.</li>
         </ul>
-      </details>
-    </div>
+      </div>
+    </article>
 
-    <div class="card" id="r-werpen">
-      <h2>Werpen</h2>
-      <p><b>Schuiven, niet gooien.</b> Rolt of kantelt de steen, dan is het een roller.</p>
+    <article class="card rule" id="r-werpen">
+      <div class="rh"><span class="num">2</span><h3>Werpen</h3></div>
+      <p class="key"><b>Schuiven, niet gooien.</b> De steen glijdt plat over de baan.</p>
       <div class="throws">
         <figure><svg viewBox="0 0 300 80" class="th" aria-label="Goede worp: de steen schuift"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st good"><use href="#stone-side"/></g></svg><figcaption><span class="ok">✓</span> Goed</figcaption></figure>
         <figure><svg viewBox="0 0 300 80" class="th" aria-label="Roller: de steen kantelt"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st bad"><use href="#stone-side"/></g><g class="x"><line x1="250" y1="12" x2="280" y2="42"/><line x1="280" y1="12" x2="250" y2="42"/></g></svg><figcaption><span class="bad">✗</span> Roller (zijkant)</figcaption></figure>
@@ -380,39 +403,45 @@ body.on-start main{padding-bottom:6px}
           <g class="x x2"><line x1="272" y1="24" x2="290" y2="42"/><line x1="290" y1="24" x2="272" y2="42"/></g>
         </svg><figcaption><span class="bad">✗</span> Roller (bovenaf): de steen kantelt tijdens het schuiven op zijn kant en rolt door</figcaption></figure>
       </div>
-      <div class="actions"><button id="th-play">Speel af</button></div>
-    </div>
+      <div class="actions"><button id="th-play">↻ Opnieuw afspelen</button></div>
+      <div class="box warn-box">
+        <b>Roller?</b> Rolt of kantelt de steen, dan stopt de beurt meteen.
+        <table class="pen"><tbody>
+          <tr><td>Roller met de 1e, 2e of 3e steen</td><td><b>2</b> punten voor de tegenpartij</td></tr>
+          <tr><td>Roller met de 4e (laatste) steen</td><td><b>4</b> punten voor de tegenpartij</td></tr>
+        </tbody></table>
+        <span class="sub">Wie de roller gooide, begint de volgende beurt.</span>
+      </div>
+    </article>
 
-    <div class="card" id="r-volgorde">
-      <h2>Wie begint</h2>
-      <p><b>4 stenen per team, om en om.</b> Bij de eerste beurt van een spel begint geel. Daarna begint degene die de beurt gewonnen heeft. <b>Zijn er geen punten gescoord, dan begint degene die deze beurt ook begonnen is.</b></p>
+    <article class="card rule" id="r-volgorde">
+      <div class="rh"><span class="num">3</span><h3>Wie begint</h3></div>
+      <p class="key"><b>4 stenen per team, om en om.</b></p>
       <div class="order" aria-label="Werpvolgorde">
         <span class="o g">1</span><span class="o r">2</span><span class="o g">3</span><span class="o r">4</span><span class="o g">5</span><span class="o r">6</span><span class="o g">7</span><span class="o r last">8</span>
       </div>
-      <details><summary>Meer uitleg</summary>
-        <p class="hint">De laatste steen is een voordeel. Daarom begint de winnaar: zo krijgt de verliezer de laatste steen.</p>
-        <div class="starts">
-          <div><b>Beurt gewonnen</b><span>De winnaar begint.</span></div>
-          <div><b>Nulscore (geen punten)</b><span>Wie deze beurt begon, begint ook de volgende.</span></div>
-          <div><b>Roller</b><span>Wie de roller gooide, begint.</span></div>
-        </div>
-      </details>
-    </div>
+      <ul class="cases">
+        <li><span>Eerste beurt</span><b>Geel begint</b></li>
+        <li><span>Beurt gewonnen</span><b>De winnaar begint</b></li>
+        <li><span>Geen punten</span><b>Wie deze beurt begon, begint opnieuw</b></li>
+        <li><span>Roller</span><b>Wie de roller gooide, begint</b></li>
+      </ul>
+      <p class="sub">De laatste steen (8) is een voordeel: daarmee kun je nog alles veranderen.</p>
+    </article>
 
-    <div class="card" id="r-roller">
-      <h2>Roller</h2>
-      <p><b>De beurt stopt meteen. De tegenpartij krijgt 2 punten</b>, of 4 als het de laatste steen van het team was.</p>
-      <details><summary>Meer uitleg</summary>
-        <table class="pen"><thead><tr><th class="n">Roller met</th><th>Punten tegenpartij</th></tr></thead>
-          <tbody><tr><td class="n">1e, 2e of 3e steen van het team</td><td><b>2</b></td></tr><tr><td class="n">4e (laatste) steen van het team</td><td><b>4</b></td></tr></tbody></table>
-        <p class="hint">Wie de roller gooide, begint de volgende beurt. Voorbeeld: rood gooit met de 2e steen een roller. Geel krijgt 2 punten, rood begint.</p>
-      </details>
-    </div>
+    <article class="card rule" id="r-telling">
+      <div class="rh"><span class="num">4</span><h3>Telling</h3></div>
+      <p class="key"><b>Dichtst bij het midden wint.</b> Winnende steen 2 punten, elke volgende steen op rij +1 (max. 5).</p>
+      <p class="sub">Een steen telt als hij voor meer dan de helft in de blauwe cirkel ligt. Even ver? Dan krijgt niemand punten.</p>
+      <div class="qcards" id="sccards"></div>
+      <div class="qnav"><button id="sc-prev" aria-label="Vorig voorbeeld">‹</button><div class="sc-dots" id="sc-dots"></div><button id="sc-next" aria-label="Volgend voorbeeld">›</button></div>
+      <div class="actions" style="justify-content:center"><button id="sc-play">↻ Opnieuw afspelen</button></div>
+    </article>
 
-    <div class="card" id="r-tijd">
-      <h2>Tijd om?</h2>
-      <p><b>Maak de lopende beurt nog af.</b> De uitslag is het totaal van alle beurten.</p>
-    </div>
+    <article class="card rule" id="r-tijd">
+      <div class="rh"><span class="num">5</span><h3>Tijd om?</h3></div>
+      <p class="key"><b>Maak de lopende beurt nog af.</b> De uitslag is het totaal van alle beurten.</p>
+    </article>
   </section>
 
   <section id="v-opzet">
@@ -1297,6 +1326,10 @@ document.getElementById('th-play').onclick = () => {
   const box = document.querySelector('.throws');
   box.classList.remove('play'); void box.offsetWidth; box.classList.add('play');
 };
+
+// werp-animaties starten vanzelf zodra ze in beeld komen
+{ const tb = document.querySelector('.throws'); let done = false;
+  new IntersectionObserver(es => { if (!done && es.some(x => x.isIntersecting)) { done = true; tb.classList.add('play'); } }, { threshold: .4 }).observe(tb); }
 
 // start de animatie zodra de telling in beeld komt
 let started = false;

@@ -62,3 +62,31 @@ details[open] summary::after{content:"－"}
 @keyframes tvband{0%,44%{opacity:0;transform:translate(124px,56px) rotate(0)}52%{opacity:1;transform:translate(138px,57px) rotate(3deg);animation-timing-function:ease-out}88%,100%{opacity:1;transform:translate(258px,64px) rotate(9deg)}}
 @keyframes tvroll{from{transform:translateX(0)}to{transform:translateX(12px)}}
 @media(prefers-reduced-motion:reduce){.play .tv-top,.play .tv-band,.play .x2{animation-duration:.01s;animation-delay:0s}.play .tv-stripes{animation:none}}
+
+/* ---- strakkere complete spelregels ---- */
+.rhead{position:sticky;top:0;z-index:5;background:var(--bg);margin:0 calc(-1 * max(4vw,14px)) 12px;padding:10px max(4vw,14px) 10px;border-bottom:1px solid var(--line)}
+.rhead h2{margin:0 0 8px}
+.rhead .toc{flex-wrap:nowrap;overflow-x:auto;gap:6px;margin:0;padding-bottom:4px;scrollbar-width:none}
+.rhead .toc::-webkit-scrollbar{display:none}
+.toc a{flex:none;gap:6px;padding:6px 12px 6px 6px;min-height:40px;font-size:15px}
+.toc a i{font-style:normal;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--btn-line);color:light-dark(#fff,#06102c);font-size:13px}
+.rule{scroll-margin-top:128px;padding:18px}
+.rh{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.rh h3{margin:0;font-size:22px;font-family:"Russo One",sans-serif;font-weight:400}
+.num{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:var(--red);color:#fff;font-weight:700}
+.key{font-size:17px;margin:0 0 10px}
+.sub{color:var(--mute);font-size:15px;margin:8px 0 0;display:block}
+.split{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center}
+.rimg{width:96px;height:auto}
+.keys{margin:0;padding-left:18px;font-size:17px}.keys li{margin:6px 0}
+.throws{grid-template-columns:1fr;gap:8px}
+.throws figure{display:grid;grid-template-columns:minmax(0,1fr);padding:8px 10px}
+.throws figcaption{font-size:14px;font-weight:600}
+.box{border-radius:12px;padding:12px 14px;margin-top:12px}
+.warn-box{background:light-dark(#FDE8E9,#3a1013);border-left:4px solid var(--red)}
+.warn-box table{margin:8px 0 4px}.warn-box td{white-space:normal;text-align:left;border-color:light-dark(#f3c4c7,#5a2025);padding:6px 4px;font-size:15px}
+.warn-box td:last-child{text-align:right}
+.cases{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:6px}
+.cases li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:baseline;background:var(--soft);border-radius:10px;padding:9px 12px;font-size:15px}
+.cases li span{color:var(--mute);font-size:14px}
+#v-regels .card{margin-bottom:12px}

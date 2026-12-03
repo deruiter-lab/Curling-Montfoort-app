@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.004 | 3 dec 2026 | Complete spelregels strakker: vaste inhoudsbalk bovenin, 5 genummerde onderdelen in dezelfde volgorde als de snelstart (Veilig, Werpen, Wie begint, Telling, Tijd), roller-strafpunten bij Werpen, 'wie begint' als overzicht, animaties starten vanzelf |
 | 1.003 | 3 dec 2026 | Introductiescherm past zich aan de schermhoogte aan: de keuzeknoppen staan altijd onderin in beeld, de spelleider schaalt mee |
 | 1.002 | 3 dec 2026 | Introductiescherm: beide keuzeknoppen met een rode rand in de kleur van het logo |
 | 1.001 | 3 dec 2026 | Eerste versie online: introductiescherm met virtuele spelleider, snelstart-regels, complete spelregels met animaties, toernooi (opzet, teams, schema, stand, scorehulp); installeerbaar als app en offline te gebruiken |
