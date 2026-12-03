@@ -396,9 +396,22 @@ function show() {
   if (v === 'stand') renderStand(); if (v === 'schema') renderSchema(); if (v === 'teams') renderTeams(); if (v === 'score') renderScore(); if (v === 'snel') $('#qcards').dispatchEvent(new Event('scroll'));
   $('#nav').style.display = v === 'start' ? 'none' : '';
   document.querySelector('header').classList.toggle('nonav', v === 'start');
+  document.body.classList.toggle('on-start', v === 'start');
   renderNav();
   if (!/^#r-/.test(location.hash)) window.scrollTo(0, 0);
+  if (v === 'start') requestAnimationFrame(fitStart);
 }
+// introductiescherm: spelleider zo groot dat de keuzeknoppen altijd onderin in beeld staan
+function fitStart() {
+  const intro = document.querySelector('.intro'), wel = document.querySelector('#v-start .welcome');
+  if (!intro || view() !== 'start') return;
+  const top = intro.getBoundingClientRect().top + window.scrollY;
+  const avail = window.innerHeight - top - wel.offsetHeight - 12;
+  const h = Math.max(220, Math.min(480, Math.round(avail)));
+  intro.style.setProperty('--ih', h + 'px');
+  intro.classList.toggle('compact', h < 330);
+}
+window.addEventListener('resize', () => requestAnimationFrame(fitStart));
 function render() { renderOpzet(); renderNav(); poulesFlag = S.plan && S.plan.v.kind === 'poule' && poulesDone(S.plan); show(); }
 
 $('#minus').onclick = () => { S.np = Math.max(2, P() - 1); save(); renderOpzet(); };
