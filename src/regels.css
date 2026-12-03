@@ -104,3 +104,6 @@ details[open] summary::after{content:"－"}
 @media(min-width:520px){.toc.steps a{font-size:14px}}
 .rule{scroll-margin-top:96px}
 #v-regels .rule{scroll-margin-top:100px}
+
+.goalhs{width:96px;height:96px}
+#v-regels .goal .rh h3{margin:0}
