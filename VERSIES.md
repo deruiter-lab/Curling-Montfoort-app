@@ -1,0 +1,13 @@
+# Versies van Curling Montfoort
+
+## Nummering
+- Versienummers hebben drie cijfers achter de punt: **1.001, 1.002, …**
+- Elke tussentijdse release verhoogt het nummer met één.
+- Alleen bij een door Jos aangegeven **major release** gaat het nummer naar het volgende honderdtal of een nieuw hoofdnummer.
+- Bij een nieuwe versie ook `VER` in `sw.js` ophogen, zodat telefoons de nieuwe versie ophalen.
+
+## Overzicht
+
+| Versie | Datum | Wat is er nieuw |
+|---|---|---|
+| 1.001 | 3 dec 2026 | Eerste versie online: introductiescherm met virtuele spelleider, snelstart-regels, complete spelregels met animaties, toernooi (opzet, teams, schema, stand, scorehulp); installeerbaar als app en offline te gebruiken |

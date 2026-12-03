@@ -2,14 +2,16 @@
 
 Web-app voor Curling Montfoort (twee banen bij Boer Hans): een virtuele spelleider die groepen op weg helpt.
 
+Online: https://deruiter-lab.github.io/Curling-Montfoort-app/
+
 - **Speluitleg**: snelstart-regels (5 kaartjes) en complete spelregels met geanimeerde telvoorbeelden en roller-animaties.
 - **Toernooi starten**: teamindeling, toernooischema (iedereen tegen iedereen, poules per baan met finales, husselvorm), scorehulp per wedstrijd en automatische stand.
 
 ## Gebruik
 
-Open `index.html` in een browser. Alles werkt zonder server; gegevens worden alleen in de browser van het apparaat bewaard.
+Open de app via het webadres hierboven. Op een telefoon kun je hem via *Zet op beginscherm* als app installeren; na het eerste bezoek werkt hij ook zonder internet. Gegevens (teams, uitslagen) worden alleen op het eigen apparaat bewaard.
 
-Via GitHub Pages (Settings → Pages → branch `main`, map `/`) krijgt de app een eigen webadres, handig voor een QR-code bij de banen.
+Gepubliceerd met GitHub Pages (Settings → Pages → *Deploy from a branch*, branch `main`, map `/`).
 
 ## Opbouw
 

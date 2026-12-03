@@ -3,6 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#001A5E">
+<meta name="description" content="Curling Montfoort: jouw virtuele spelleider. Spelregels in 1 minuut, toernooischema en stand bijhouden.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Curling Montfoort">
+<meta property="og:title" content="Curling Montfoort · Jouw virtuele spelleider">
+<meta property="og:description" content="Spelregels in 1 minuut, toernooischema en stand bijhouden. Voor groepen die curlen bij Curling Montfoort.">
+<meta property="og:url" content="https://deruiter-lab.github.io/Curling-Montfoort-app/">
+<meta property="og:image" content="https://deruiter-lab.github.io/Curling-Montfoort-app/og-preview.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="De virtuele spelleider van Curling Montfoort">
+<meta property="og:locale" content="nl_NL">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://deruiter-lab.github.io/Curling-Montfoort-app/og-preview.jpg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Curling Montfoort">
 <title>Curling Montfoort Toernooi</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1111,6 +1132,8 @@ window.cmSwooshWatch = box => {
 // voor de pijltjesknoppen: direct geluid, en de scroll erna niet nog eens laten klinken
 window.cmSwooshNow = (box, dir) => { box._quiet = Date.now() + 700; window.cmSwoosh(dir); };
 
+// offline beschikbaar maken (alleen op de eigen website, niet in de Claude-weergave)
+if ('serviceWorker' in navigator && /github\.io$/.test(location.hostname)) { try { navigator.serviceWorker.register('sw.js'); } catch (err) {} }
 window.addEventListener('hashchange', show);
 render();
 }

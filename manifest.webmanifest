@@ -1,0 +1,17 @@
+{
+  "name": "Curling Montfoort · Jouw virtuele spelleider",
+  "short_name": "Curling Montfoort",
+  "description": "Spelregels, toernooischema en stand voor curling bij Curling Montfoort.",
+  "lang": "nl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F3F5FA",
+  "theme_color": "#001A5E",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
