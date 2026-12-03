@@ -94,3 +94,8 @@ select{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 1
 body.on-start main{padding-bottom:6px}
 #v-start .welcome{margin-inline:calc(-1 * max(4vw,14px));padding-inline:max(4vw,14px);max-width:none}
 #v-start .welcome>*{width:100%;max-width:560px;margin-inline:auto}
+
+.qc{display:flex;flex-direction:column}.qc>p{margin-bottom:12px}
+.qc .listen{margin-top:auto;align-self:flex-start;min-height:40px;font-size:15px}
+.qc.speaking{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
+.listen.on{background:var(--btn-line);color:light-dark(#fff,#06102c)}

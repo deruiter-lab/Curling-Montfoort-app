@@ -16,6 +16,7 @@ Gepubliceerd met GitHub Pages (Settings → Pages → *Deploy from a branch*, br
 ## Opbouw
 
 - `index.html` – de gebouwde app (één bestand, plus de afbeeldingen in `img/`).
+- `audio/` – ingesproken fragmenten (Azure-stem nl-NL-FennaNeural, tempo +8%, toonhoogte +6%).
 - `src/` – de bronbestanden:
   - `template.html` – opmaak, opzet/teams/schema/stand en navigatie
   - `engine.js` – rekenkern: varianten, schema's en stand

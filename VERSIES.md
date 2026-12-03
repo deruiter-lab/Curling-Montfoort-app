@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.006 | 3 dec 2026 | Snelstart-regels voorgelezen door de spelleider (Azure-stem Fenna, enthousiast): knop 'Laat de spelleider het uitleggen' (alles achter elkaar, kaartjes schuiven mee) en 'Luister' per kaartje; ook offline beschikbaar |
 | 1.005 | 3 dec 2026 | Complete spelregels: inhoudsbalk met 5 stappen past altijd op de schermbreedte (nummer boven, naam eronder), het onderdeel dat in beeld is licht op; dubbele kop weg |
 | 1.004 | 3 dec 2026 | Complete spelregels strakker: vaste inhoudsbalk bovenin, 5 genummerde onderdelen in dezelfde volgorde als de snelstart (Veilig, Werpen, Wie begint, Telling, Tijd), roller-strafpunten bij Werpen, 'wie begint' als overzicht, animaties starten vanzelf |
 | 1.003 | 3 dec 2026 | Introductiescherm past zich aan de schermhoogte aan: de keuzeknoppen staan altijd onderin in beeld, de spelleider schaalt mee |

@@ -1,9 +1,10 @@
 /* Curling Montfoort: werkt ook zonder internet na het eerste bezoek */
-const VER = '1.005';
+const VER = '1.006';
 const PRE = /-test\//i.test(self.registration.scope) ? 'curling-test-' : 'curling-montfoort-';
 const CACHE = PRE + VER;
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './img/welkom.webp', './img/welkom-groot.webp', './img/uitleg.webp', './img/gooit.webp', './img/meet.webp', './img/juicht.webp', './img/bezem.webp'];
+  './img/welkom.webp', './img/welkom-groot.webp', './img/uitleg.webp', './img/gooit.webp', './img/meet.webp', './img/juicht.webp', './img/bezem.webp',
+  './audio/snelstart-0-intro.mp3', './audio/snelstart-1-veilig.mp3', './audio/snelstart-2-schuiven.mp3', './audio/snelstart-3-omenom.mp3', './audio/snelstart-4-dichtstbij.mp3', './audio/snelstart-5-tellen.mp3', './audio/snelstart-6-afsluiting.mp3'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith(PRE) && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

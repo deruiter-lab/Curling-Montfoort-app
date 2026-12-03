@@ -12,6 +12,32 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   dots();
 }
 
+// ---------- voorlezen door de spelleider (Azure-stem Fenna) ----------
+{
+  const SEG = ['0-intro', '1-veilig', '2-schuiven', '3-omenom', '4-dichtstbij', '5-tellen', '6-afsluiting'];
+  const box = $('#qcards'), cards = [...box.children], allBtn = $('#q-all');
+  const audio = new Audio(); audio.preload = 'none';
+  let seq = null, cur = -1;
+  const center = i => box.scrollTo({ left: cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
+  const mark = () => {
+    cards.forEach((c, k) => c.classList.toggle('speaking', cur >= 1 && cur <= 5 && k === cur - 1));
+    document.querySelectorAll('.listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.textContent = on ? '■ Stop' : '▶ Luister'; });
+    allBtn.textContent = seq ? '■ Stop met uitleggen' : '▶ Laat de spelleider het uitleggen';
+  };
+  const stop = () => { audio.pause(); seq = null; cur = -1; mark(); };
+  const play = i => {
+    cur = i; audio.src = 'audio/snelstart-' + SEG[i] + '.mp3';
+    if (i >= 1 && i <= 5) center(i - 1); else if (i === 0) center(0); else center(4);
+    audio.play().catch(() => stop()); mark();
+  };
+  audio.addEventListener('playing', mark);
+  audio.addEventListener('ended', () => { if (seq && cur < SEG.length - 1) setTimeout(() => seq && play(cur + 1), 450); else stop(); });
+  allBtn.onclick = () => { if (seq) return stop(); seq = true; play(0); };
+  document.querySelectorAll('.listen').forEach(b => b.onclick = () => { const i = +b.dataset.seg; if (cur === i && !audio.paused) return stop(); seq = null; play(i); });
+  box.addEventListener('touchstart', () => { if (seq) { seq = null; mark(); } }, { passive: true });
+  window.addEventListener('hashchange', () => { if (view() !== 'snel') stop(); });
+}
+
 // ---------- scorehulp ----------
 let step = { s: 'who' }, flash = '', tick = 0, pose = 'bezem';
 const H = () => { S.hulp = S.hulp || { cur: 'vrij', games: {}, dur: 20 }; return S.hulp; };
