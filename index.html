@@ -151,9 +151,11 @@ ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
 .x{stroke:var(--red);stroke-width:5;stroke-linecap:round;opacity:0}
 .play .st.good{animation:slide 2.2s ease-out forwards}
 .play .st.bad{animation:roll 2.2s ease-in forwards}
+.play .st.flip{animation:flip 2.2s ease-in forwards}
 .play .x{animation:xin .3s 2s forwards}
 @keyframes slide{to{transform:translate(250px,55px)}}
 @keyframes roll{40%{transform:translate(130px,55px) rotate(0)}75%{transform:translate(168px,44px) rotate(70deg)}100%{transform:translate(185px,40px) rotate(90deg)}}
+@keyframes flip{40%{transform:translate(120px,55px) rotate(0)}62%{transform:translate(150px,30px) rotate(100deg);animation-timing-function:ease-out}82%{transform:translate(168px,42px) rotate(180deg)}90%{transform:translate(170px,40px) rotate(176deg)}100%{transform:translate(170px,42px) rotate(180deg)}}
 @keyframes xin{to{opacity:1}}
 .order{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
 .o{width:32px;height:32px;font-size:14px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid #6b7186;color:#1b1f2e}
@@ -164,7 +166,7 @@ ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
 .starts b{display:block;margin-bottom:2px}.starts span{font-size:15px}
 table.pen td,table.pen th{white-space:normal}
 #v-regels .card{scroll-margin-top:12px}
-@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .x{animation-duration:.01s;animation-delay:0s}}
+@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .st.flip,.play .x{animation-duration:.01s;animation-delay:0s}}
 details{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
@@ -412,6 +414,7 @@ body.on-start main{padding-bottom:6px}
       <div class="throws">
         <figure><svg viewBox="0 0 300 80" class="th" aria-label="Goede worp: de steen schuift"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st good"><use href="#stone-side"/></g></svg><figcaption><span class="ok">✓</span> Goed</figcaption></figure>
         <figure><svg viewBox="0 0 300 80" class="th" aria-label="Roller: de steen kantelt"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st bad"><use href="#stone-side"/></g><g class="x"><line x1="250" y1="12" x2="280" y2="42"/><line x1="280" y1="12" x2="250" y2="42"/></g></svg><figcaption><span class="bad">✗</span> Roller (zijkant)</figcaption></figure>
+        <figure><svg viewBox="0 0 300 80" class="th" aria-label="Fout: de steen slaat om en komt op zijn kop terecht"><line x1="0" y1="66" x2="300" y2="66" class="iceline"/><g class="st flip"><use href="#stone-side"/></g><g class="x"><line x1="250" y1="12" x2="280" y2="42"/><line x1="280" y1="12" x2="250" y2="42"/></g></svg><figcaption><span class="bad">✗</span> Op zijn kop: de steen slaat om en landt op het handvat (telt als roller)</figcaption></figure>
         <figure><svg viewBox="0 0 300 110" class="th" aria-label="Roller van bovenaf: de steen valt op zijn kant en rolt door">
           <rect x="0" y="18" width="300" height="74" fill="#F4F8FD"/><line x1="0" y1="18" x2="300" y2="18" stroke="#9fb3cf" stroke-width="2"/><line x1="0" y1="92" x2="300" y2="92" stroke="#9fb3cf" stroke-width="2"/>
           <line x1="230" y1="18" x2="230" y2="92" stroke="#E41B23" stroke-width="2" opacity=".5"/>
@@ -422,7 +425,7 @@ body.on-start main{padding-bottom:6px}
       </div>
       <div class="actions"><button id="th-play">↻ Opnieuw afspelen</button></div>
       <div class="box warn-box">
-        <b>Roller?</b> Rolt of kantelt de steen, dan stopt de beurt meteen.
+        <b>Roller?</b> Rolt of kantelt de steen, of komt hij op zijn kop terecht, dan stopt de beurt meteen.
         <table class="pen"><tbody>
           <tr><td>Roller met de 1e, 2e of 3e steen</td><td><b>2</b> punten voor de tegenpartij</td></tr>
           <tr><td>Roller met de 4e (laatste) steen</td><td><b>4</b> punten voor de tegenpartij</td></tr>

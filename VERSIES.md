@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.008 | 3 dec 2026 | Complete spelregels, Werpen: extra foutscenario 'op zijn kop' (steen slaat om en landt op het handvat, telt als roller) |
 | 1.007 | 3 dec 2026 | Kaartjes schuiven betrouwbaarder mee met de uitleg van de spelleider (ook op iPhone); alleen echt zelf swipen stopt het meeschuiven |
 | 1.006 | 3 dec 2026 | Snelstart-regels voorgelezen door de spelleider (Azure-stem Fenna, enthousiast): knop 'Laat de spelleider het uitleggen' (alles achter elkaar, kaartjes schuiven mee) en 'Luister' per kaartje; ook offline beschikbaar |
 | 1.005 | 3 dec 2026 | Complete spelregels: inhoudsbalk met 5 stappen past altijd op de schermbreedte (nummer boven, naam eronder), het onderdeel dat in beeld is licht op; dubbele kop weg |

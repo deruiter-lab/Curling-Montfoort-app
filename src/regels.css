@@ -24,9 +24,11 @@ ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
 .x{stroke:var(--red);stroke-width:5;stroke-linecap:round;opacity:0}
 .play .st.good{animation:slide 2.2s ease-out forwards}
 .play .st.bad{animation:roll 2.2s ease-in forwards}
+.play .st.flip{animation:flip 2.2s ease-in forwards}
 .play .x{animation:xin .3s 2s forwards}
 @keyframes slide{to{transform:translate(250px,55px)}}
 @keyframes roll{40%{transform:translate(130px,55px) rotate(0)}75%{transform:translate(168px,44px) rotate(70deg)}100%{transform:translate(185px,40px) rotate(90deg)}}
+@keyframes flip{40%{transform:translate(120px,55px) rotate(0)}62%{transform:translate(150px,30px) rotate(100deg);animation-timing-function:ease-out}82%{transform:translate(168px,42px) rotate(180deg)}90%{transform:translate(170px,40px) rotate(176deg)}100%{transform:translate(170px,42px) rotate(180deg)}}
 @keyframes xin{to{opacity:1}}
 .order{display:flex;gap:5px;flex-wrap:wrap;margin:10px 0}
 .o{width:32px;height:32px;font-size:14px;border-radius:50%;display:grid;place-items:center;font-weight:700;border:3px solid #6b7186;color:#1b1f2e}
@@ -37,7 +39,7 @@ ul.rules{padding-left:20px;margin:6px 0 0}ul.rules li{margin:4px 0}
 .starts b{display:block;margin-bottom:2px}.starts span{font-size:15px}
 table.pen td,table.pen th{white-space:normal}
 #v-regels .card{scroll-margin-top:12px}
-@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .x{animation-duration:.01s;animation-delay:0s}}
+@media(prefers-reduced-motion:reduce){.play .st.good,.play .st.bad,.play .st.flip,.play .x{animation-duration:.01s;animation-delay:0s}}
 details{margin-top:12px;border-top:1px solid var(--line);padding-top:6px}
 summary{cursor:pointer;font-weight:600;color:var(--accent);min-height:44px;display:flex;align-items:center;list-style:none}
 summary::-webkit-details-marker{display:none}
