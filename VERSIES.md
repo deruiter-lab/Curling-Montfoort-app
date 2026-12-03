@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.010 | 3 dec 2026 | Kaart 'Doel van het spel' weer weggehaald (komt later terug) |
 | 1.009 | 3 dec 2026 | Complete spelregels: kaart 'Doel van het spel' bovenaan (meer dan de helft binnen de buitenste blauwe cirkel, dichtst bij het midden wint) |
 | 1.008 | 3 dec 2026 | Complete spelregels, Werpen: extra foutscenario 'op zijn kop' (steen slaat om en landt op het handvat, telt als roller) |
 | 1.007 | 3 dec 2026 | Kaartjes schuiven betrouwbaarder mee met de uitleg van de spelleider (ook op iPhone); alleen echt zelf swipen stopt het meeschuiven |
