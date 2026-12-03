@@ -990,7 +990,21 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   const box = $('#qcards'), cards = [...box.children], allBtn = $('#q-all');
   const audio = new Audio(); audio.preload = 'none';
   let seq = null, cur = -1;
-  const center = i => box.scrollTo({ left: cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
+  // eigen animatie: smooth scrollTo met scroll-snap werkt niet op elke telefoon (o.a. iPhone)
+  let anim = 0;
+  const center = i => {
+    const goal = Math.max(0, Math.min(box.scrollWidth - box.clientWidth, cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2));
+    const from = box.scrollLeft, t0 = performance.now(), dur = 550, id = ++anim;
+    if (Math.abs(goal - from) < 2) return;
+    box.style.scrollSnapType = 'none';
+    const step = now => {
+      if (id !== anim) return;
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;
+      box.scrollLeft = from + (goal - from) * e;
+      if (k < 1) requestAnimationFrame(step); else { box.scrollLeft = goal; setTimeout(() => { if (id === anim) box.style.scrollSnapType = ''; }, 80); }
+    };
+    requestAnimationFrame(step);
+  };
   const mark = () => {
     cards.forEach((c, k) => c.classList.toggle('speaking', cur >= 1 && cur <= 5 && k === cur - 1));
     document.querySelectorAll('.listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.textContent = on ? '■ Stop' : '▶ Luister'; });
@@ -1006,7 +1020,8 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   audio.addEventListener('ended', () => { if (seq && cur < SEG.length - 1) setTimeout(() => seq && play(cur + 1), 450); else stop(); });
   allBtn.onclick = () => { if (seq) return stop(); seq = true; play(0); };
   document.querySelectorAll('.listen').forEach(b => b.onclick = () => { const i = +b.dataset.seg; if (cur === i && !audio.paused) return stop(); seq = null; play(i); });
-  box.addEventListener('touchstart', () => { if (seq) { seq = null; mark(); } }, { passive: true });
+  // alleen echt zelf swipen stopt het meeschuiven, een tikje niet
+  box.addEventListener('touchmove', () => { if (seq) { seq = null; anim++; box.style.scrollSnapType = ''; mark(); } }, { passive: true });
   window.addEventListener('hashchange', () => { if (view() !== 'snel') stop(); });
 }
 
