@@ -76,7 +76,7 @@ function drawStones(st, showMeasure) {
   if (showMeasure && !r.zero) r.v.slice(0, r.n).forEach(s => el('circle', { class: 'glow', cx: s.x, cy: s.y, r: SR + 4, fill: 'none', stroke: s.c === 'g' ? '#F2B705' : '#E41B23', 'stroke-width': 4 }));
   const isFree = svg === svgs[SC.findIndex(x => x.free)];
   st.forEach((s, i) => stone(s, i, (isFree ? 'drag ' : '') + (showMeasure && !valid.has(i) ? 'out' : '')));
-  if (isFree) st.forEach(s => { if (!valid.has(st.indexOf(s))) badge(s); });
+  if (isFree) { liveBadges(st); return r; }
   if (showMeasure && !r.zero) r.v.slice(0, r.n + 1).forEach((s, k) => {
     const lx = s.x + (s.x >= 0 ? 22 : -22), ly = s.y - 20;
     el('circle', { cx: lx, cy: ly, r: 7, fill: k < r.n ? '#001A5E' : '#fff', stroke: '#001A5E', 'stroke-width': 1.2 });
@@ -107,12 +107,24 @@ function badge(s) {
   el('circle', { cx: bx, cy: by, r: 6.5, fill: ok ? '#2E7D32' : '#fff', stroke: ok ? '#fff' : '#9aa1b5', 'stroke-width': 1.2 });
   const t = el('text', { x: bx, y: by, class: 'lbl', fill: ok ? '#fff' : '#6b7186' }); t.textContent = ok ? '✓' : '×';
 }
+// puntenbolletje linksboven bij een steen: +2 voor de winnende steen, +1 voor elke volgende op rij
+function ptsBadge(s, txt) {
+  const bx = s.x - 15, by = s.y - 15;
+  el('circle', { cx: bx, cy: by, r: 7.5, fill: '#001A5E', stroke: '#fff', 'stroke-width': 1.2 });
+  const t = el('text', { x: bx, y: by, class: 'lbl', fill: '#fff' }); t.textContent = txt;
+}
+function liveBadges(st) {
+  st.forEach(badge);
+  const r = score(st);
+  if (!r.zero) r.v.slice(0, r.n).forEach((s, k) => ptsBadge(s, k === 0 ? '+2' : '+1'));
+}
 function drawFree(anim) {
   svg = svgs[fi];
   if (free.length === 8 && !anim) { ress[fi].innerHTML = resultText(drawStones(free, true), {}) + ' <span class="hint2">Sleep een steen om te zien wat er verandert.</span>'; }
   else {
     drawHouse();
-    free.forEach((s, k) => { stone(s, k, 'drag' + (Math.hypot(s.x, s.y) <= R ? '' : ' out')); badge(s); });
+    free.forEach((s, k) => stone(s, k, 'drag' + (Math.hypot(s.x, s.y) <= R ? '' : ' out')));
+    liveBadges(free);
     if (anim) stone(anim, free.length);
     const n = free.length, last = free[n - 1];
     ress[fi].innerHTML = n === 0 ? 'Een lege baan. Gooi de stenen één voor één, om en om: geel begint.'

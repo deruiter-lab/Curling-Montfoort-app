@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.030 | 4 dec 2026 | 'Probeer het zelf': realtime puntenbolletjes (+2 / +1) bij de stenen, naast het vinkje/kruisje; past zich direct aan bij elke nieuwe steen of als je sleept |
 | 1.029 | 4 dec 2026 | Nieuwe look: echte granieten stenen (40% groter, met handvat en schaduw) op een kunststof baan met zijranden; winnende stenen lichten op; 'Probeer het zelf': stenen draaien (curl) en botsen; dezelfde stenen in alle tekeningen |
 | 1.028 | 4 dec 2026 | Complete spelregels: bij openen is altijd het eerste vakje (Veilig) geselecteerd |
 | 1.027 | 4 dec 2026 | Telling: voorbeelden 1-7 tonen direct de eindstand; laatste kaart 'Probeer het zelf' begint met een lege baan, je gooit steen voor steen en ziet per steen of hij meetelt (✓/×); daarna slepen |
