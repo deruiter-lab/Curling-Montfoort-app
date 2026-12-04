@@ -130,7 +130,19 @@ tr.top1 td.pl{color:var(--red)}
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="stone-side"><rect x="-26" y="-11" width="52" height="22" rx="9" fill="#5d6378"/><rect x="-26" y="-3" width="52" height="5" fill="#878da3"/><path d="M-8 -11 v-10 h22 v6" fill="none" stroke="#E41B23" stroke-width="6" stroke-linecap="round"/></g></defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<radialGradient id="cm-gran" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#bcc1cb"/><stop offset=".6" stop-color="#7d838f"/><stop offset="1" stop-color="#4b505b"/></radialGradient>
+<linearGradient id="cm-granside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa0ab"/><stop offset=".5" stop-color="#6c7280"/><stop offset="1" stop-color="#454a55"/></linearGradient>
+<radialGradient id="cm-capg" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ffe066"/><stop offset="1" stop-color="#d99a00"/></radialGradient>
+<radialGradient id="cm-capr" cx="35%" cy="30%" r="80%"><stop offset="0" stop-color="#ff6b6f"/><stop offset="1" stop-color="#b30f16"/></radialGradient>
+<pattern id="cm-spk" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".55" fill="#fff" opacity=".35"/><circle cx="4" cy="3.5" r=".5" fill="#222" opacity=".3"/></pattern>
+<filter id="cm-sh" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="2.5" dy="3.5" stdDeviation="2.2" flood-color="#0b1c4d" flood-opacity=".35"/></filter>
+<linearGradient id="cm-lane" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#dfe9f5"/></linearGradient>
+<linearGradient id="cm-gloss" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".7" stop-color="#fff" stop-opacity=".18"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<g id="st-g"><circle r="18" fill="url(#cm-gran)"/><circle r="18" fill="url(#cm-spk)"/><circle r="11.6" fill="url(#cm-capg)" stroke="#3c4049" stroke-width="1"/><rect x="-9.7" y="-3" width="19.4" height="6" rx="3" fill="#a67500"/><rect x="-8.3" y="-2.2" width="12.5" height="1.9" rx="1" fill="#fff" opacity=".45"/></g>
+<g id="st-r"><circle r="18" fill="url(#cm-gran)"/><circle r="18" fill="url(#cm-spk)"/><circle r="11.6" fill="url(#cm-capr)" stroke="#3c4049" stroke-width="1"/><rect x="-9.7" y="-3" width="19.4" height="6" rx="3" fill="#8f0a10"/><rect x="-8.3" y="-2.2" width="12.5" height="1.9" rx="1" fill="#fff" opacity=".45"/></g>
+<g id="stone-side"><rect x="-26" y="-11" width="52" height="22" rx="9" fill="url(#cm-granside)"/><rect x="-26" y="-11" width="52" height="22" rx="9" fill="url(#cm-spk)"/><rect x="-26" y="-3" width="52" height="5" fill="#9ca2b0" opacity=".8"/><path d="M-8 -11 v-10 h22 v6" fill="none" stroke="#E41B23" stroke-width="6" stroke-linecap="round"/></g>
+</defs></svg>
 <header>
   <svg class="house" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#0A4A9E"/><circle cx="100" cy="100" r="70" fill="#fff"/><circle cx="100" cy="100" r="46" fill="#E41B23"/><circle cx="100" cy="100" r="20" fill="#fff"/></svg>
   <a class="top" href="#start" aria-label="Naar het startscherm">

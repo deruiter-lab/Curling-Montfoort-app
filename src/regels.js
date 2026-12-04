@@ -1,16 +1,16 @@
 {
 // ---------- Telling: geanimeerde voorbeelden ----------
-const R = 100, SR = 13, NS = 'http://www.w3.org/2000/svg';
+const R = 100, SR = 18, NS = 'http://www.w3.org/2000/svg';
 const Y = (x, y) => ({ c: 'g', x, y }), Rd = (x, y) => ({ c: 'r', x, y });
 // stenen per voorbeeld in werpvolgorde (geel, rood, geel, ...)
 const SC = [
   { t: 'Geel ligt het dichtst bij: 2 punten', s: [Y(70, 60), Rd(95, -10), Y(-100, 70), Rd(-40, 30), Y(-80, -95), Rd(30, -112), Y(14, -10), Rd(110, 40)] },
-  { t: 'Drie rode stenen op rij: 4 punten', s: [Y(55, 40), Rd(-20, 85), Y(78, -58), Rd(-45, -25), Y(100, 90), Rd(30, -20), Y(-112, -10), Rd(-8, 12)] },
+  { t: 'Drie rode stenen op rij: 4 punten', s: [Y(55, 40), Rd(-20, 85), Y(78, -58), Rd(-45, -25), Y(100, 90), Rd(30, -20), Y(-104, -10), Rd(-8, 12)] },
   { t: 'Geel onderbreekt de reeks: rood 2 punten', s: [Y(-30, -30), Rd(-60, 20), Y(10, -70), Rd(85, -30), Y(-75, 72), Rd(-20, 115), Y(105, 60), Rd(20, 25)] },
-  { t: 'Vier gele stenen op rij: maximaal 5 punten', s: [Y(-10, 40), Rd(50, -35), Y(18, -28), Rd(-55, -50), Y(-22, -6), Rd(75, 55), Y(5, 8), Rd(-112, 0)] },
-  { t: 'Steen op de rand: telt hij mee?', s: [Y(50, 60), Rd(-30, 85), Y(-115, -30), Rd(110, -60), Y(0, -95), Rd(-99, 25), Y(-90, -95), Rd(60, 105)], edge: true },
+  { t: 'Vier gele stenen op rij: maximaal 5 punten', s: [Y(-14, 46), Rd(68, -48), Y(30, -32), Rd(-55, -50), Y(-36, -12), Rd(75, 55), Y(3, 4), Rd(-104, 0)] },
+  { t: 'Steen op de rand: telt hij mee?', s: [Y(50, 60), Rd(-30, 85), Y(-104, -30), Rd(110, -60), Y(0, -95), Rd(-99, 25), Y(-90, -95), Rd(60, 105)], edge: true },
   { t: 'Precies even ver: nulscore', s: [Y(0, 70), Rd(0, -70), Y(100, 80), Rd(-100, -80), Y(-105, 60), Rd(105, -50), Y(30, 0), Rd(-30, 0)] },
-  { t: 'Geen steen in de cirkel: nulscore', s: [Y(0, -118), Rd(115, -20), Y(-112, 30), Rd(-95, -82), Y(96, 86), Rd(42, 112), Y(-62, 106), Rd(82, -96)] },
+  { t: 'Geen steen in de cirkel: nulscore', s: [Y(0, -118), Rd(104, -20), Y(-104, 30), Rd(-95, -82), Y(96, 86), Rd(42, 112), Y(-62, 106), Rd(82, -96)] },
   { t: 'Probeer het zelf: gooi de stenen', s: [], free: true }
 ];
 let cur = 0, raf = 0, pos = [];
@@ -38,16 +38,25 @@ function resultText(r, sc) {
   return t;
 }
 
+// kunststof baan: lichte glans, vaste krasjes, rode zijranden, doorlopende middenlijn en T-lijn
+const SCR = Array.from({ length: 26 }, (_, i) => { const r = n => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1; const x = -118 + r(1) * 236, y = -130 + r(2) * 280, l = 8 + r(3) * 26, a = (r(4) - .5) * .5; return [x, y, x + Math.sin(a) * l, y + Math.cos(a) * l]; });
 function drawHouse() {
   svg.innerHTML = '';
-  el('rect', { x: -130, y: -135, width: 260, height: 290, fill: 'transparent' });
-  [[R, '#0A4A9E'], [72, '#fff'], [48, '#E41B23'], [18, '#fff']].forEach(([r, f]) => el('circle', { r, fill: f }));
-  el('line', { x1: -125, y1: 0, x2: 125, y2: 0, stroke: '#8aa3c4', 'stroke-width': .8, 'stroke-dasharray': '3 3' });
-  el('line', { x1: 0, y1: -130, x2: 0, y2: 150, stroke: '#8aa3c4', 'stroke-width': .8, 'stroke-dasharray': '3 3' });
+  el('rect', { x: -130, y: -135, width: 260, height: 290, fill: '#26345f' });
+  el('rect', { x: -122, y: -135, width: 244, height: 290, fill: 'url(#cm-lane)' });
+  SCR.forEach(([x1, y1, x2, y2]) => el('line', { x1, y1, x2, y2, stroke: '#9fb3cc', 'stroke-width': .5, opacity: .5 }));
+  [[R, '#0A4A9E'], [72, '#fff'], [48, '#E41B23'], [18, '#fff']].forEach(([r, f]) => el('circle', { r, fill: f, opacity: .85 }));
+  el('line', { x1: 0, y1: -135, x2: 0, y2: 155, stroke: '#0B1C4D', 'stroke-width': 1, opacity: .5 });
+  el('line', { x1: -122, y1: 0, x2: 122, y2: 0, stroke: '#0B1C4D', 'stroke-width': 1, opacity: .5 });
+  el('rect', { x: -122, y: -135, width: 244, height: 290, fill: 'url(#cm-gloss)' });
+  el('rect', { x: -130, y: -135, width: 8, height: 290, fill: '#E41B23' });
+  el('rect', { x: 122, y: -135, width: 8, height: 290, fill: '#E41B23' });
 }
+// steen van bovenaf: graniet, gekleurde kap met handvat, schaduw; s.rot = draaiing van het handvat
 function stone(s, i, cls = '') {
-  const g = el('g', { class: 'stone ' + cls, transform: `translate(${s.x} ${s.y})`, 'data-i': i });
-  el('circle', { class: 'body', r: SR - 2, fill: s.c === 'g' ? '#F2B705' : '#E41B23', stroke: '#6b7186', 'stroke-width': 4 }, g);
+  const rot = s.rot ?? (i * 67 + 20) % 360;
+  const g = el('g', { class: 'stone ' + cls, transform: `translate(${s.x} ${s.y}) rotate(${rot})`, 'data-i': i, filter: 'url(#cm-sh)' });
+  el('use', { href: s.c === 'g' ? '#st-g' : '#st-r' }, g);
   return g;
 }
 function drawStones(st, showMeasure) {
@@ -64,11 +73,12 @@ function drawStones(st, showMeasure) {
       void breaker;
     });
   }
+  if (showMeasure && !r.zero) r.v.slice(0, r.n).forEach(s => el('circle', { class: 'glow', cx: s.x, cy: s.y, r: SR + 4, fill: 'none', stroke: s.c === 'g' ? '#F2B705' : '#E41B23', 'stroke-width': 4 }));
   const isFree = svg === svgs[SC.findIndex(x => x.free)];
   st.forEach((s, i) => stone(s, i, (isFree ? 'drag ' : '') + (showMeasure && !valid.has(i) ? 'out' : '')));
   if (isFree) st.forEach(s => { if (!valid.has(st.indexOf(s))) badge(s); });
   if (showMeasure && !r.zero) r.v.slice(0, r.n + 1).forEach((s, k) => {
-    const lx = s.x + (s.x >= 0 ? 17 : -17), ly = s.y - 15;
+    const lx = s.x + (s.x >= 0 ? 22 : -22), ly = s.y - 20;
     el('circle', { cx: lx, cy: ly, r: 7, fill: k < r.n ? '#001A5E' : '#fff', stroke: '#001A5E', 'stroke-width': 1.2 });
     const t = el('text', { x: lx, y: ly, class: 'lbl', fill: k < r.n ? '#fff' : '#001A5E' }); t.textContent = k < r.n ? (k === 0 ? '2' : '+1') : '×';
   });
@@ -85,18 +95,15 @@ function nowText(st) {
   if (r.zero) return 'Geel en rood liggen nu precies even ver van het midden.';
   return `${nm(r.c)} ligt nu het dichtst bij het midden.`;
 }
-// willekeurige landingsplek: soms in het huis, soms ernaast; niet bovenop een andere steen
+// willekeurige landingsplek: soms in het huis, soms ernaast
+const BX = 104, BY0 = -117, BY1 = 137;
+const clampB = q => { q.x = Math.max(-BX, Math.min(BX, q.x)); q.y = Math.max(BY0, Math.min(BY1, q.y)); return q; };
 function landing() {
-  for (let t = 0; t < 60; t++) {
-    const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 128;
-    const p = { x: Math.round(Math.cos(a) * d), y: Math.round(Math.sin(a) * d * .95) };
-    if (Math.abs(p.x) > 118 || p.y < -122 || p.y > 128) continue;
-    if (free.every(s => Math.hypot(s.x - p.x, s.y - p.y) > 2 * SR + 2)) return p;
-  }
-  return { x: 0, y: 120 };
+  const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 125;
+  return clampB({ x: Math.round(Math.cos(a) * d), y: Math.round(Math.sin(a) * d) });
 }
 function badge(s) {
-  const ok = Math.hypot(s.x, s.y) <= R, bx = s.x + 11, by = s.y - 11;
+  const ok = Math.hypot(s.x, s.y) <= R, bx = s.x + 15, by = s.y - 15;
   el('circle', { cx: bx, cy: by, r: 6.5, fill: ok ? '#2E7D32' : '#fff', stroke: ok ? '#fff' : '#9aa1b5', 'stroke-width': 1.2 });
   const t = el('text', { x: bx, y: by, class: 'lbl', fill: ok ? '#fff' : '#6b7186' }); t.textContent = ok ? '✓' : '×';
 }
@@ -118,14 +125,37 @@ function throwFree() {
   cancelAnimationFrame(raf);
   if (free.length >= 8) { free = []; return drawFree(); }
   const c = free.length % 2 ? 'r' : 'g', p = landing();
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { free.push({ c, ...p }); return drawFree(); }
-  const t0 = performance.now(), DUR = 480;
-  const tick = now => {
-    const q = Math.min(1, (now - t0) / DUR), e = 1 - (1 - q) ** 3;
-    drawFree({ c, x: p.x * e, y: 150 + (p.y - 150) * e });
-    if (q < 1) raf = requestAnimationFrame(tick); else { free.push({ c, ...p }); drawFree(); }
+  const dir = Math.random() < .5 ? -1 : 1, rot0 = Math.round(Math.random() * 180);
+  const S = { x: p.x * .25 - dir * 18, y: 150 }, len = Math.hypot(p.x - S.x, p.y - S.y);
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { free.push({ c, ...p, rot: rot0 }); return drawFree(); }
+  const at = e => ({ c, x: S.x + (p.x - S.x) * e + dir * 20 * Math.sin(Math.PI * e), y: S.y + (p.y - S.y) * e, rot: rot0 + dir * 140 * e });
+  const t0 = performance.now(), DUR = 900;
+  let push = null; // { j, from, to, t0 }
+  const step = now => {
+    let q = Math.min(1, (now - t0) / DUR), e = 1 - (1 - q) ** 3, cur = at(e);
+    if (!push) {
+      const j = free.findIndex(s => Math.hypot(s.x - cur.x, s.y - cur.y) < 2 * SR);
+      if (j >= 0) {
+        // botsing: de gegooide steen stopt, de geraakte steen schuift door
+        const o = free[j], d = Math.hypot(o.x - cur.x, o.y - cur.y) || 1, n = { x: (o.x - cur.x) / d, y: (o.y - cur.y) / d };
+        cur = { ...cur, x: o.x - n.x * 2 * SR, y: o.y - n.y * 2 * SR };
+        const D = Math.max(18, Math.min(90, (1 - e) * len * .75 + 12));
+        const to = clampB({ x: o.x + n.x * D, y: o.y + n.y * D });
+        for (let k = 0; k < 20; k++) { const hit = free.find((s, m) => m !== j && Math.hypot(s.x - to.x, s.y - to.y) < 2 * SR); if (!hit) break; to.x += n.x * 6; to.y += n.y * 6; clampB(to); }
+        push = { j, from: { x: o.x, y: o.y }, to, t0: now, stop: cur };
+      }
+    }
+    if (push) {
+      const k = Math.min(1, (now - push.t0) / 450), f = 1 - (1 - k) ** 3, o = free[push.j];
+      o.x = push.from.x + (push.to.x - push.from.x) * f; o.y = push.from.y + (push.to.y - push.from.y) * f;
+      drawFree(push.stop);
+      if (k < 1) raf = requestAnimationFrame(step); else { free.push(push.stop); drawFree(); }
+      return;
+    }
+    drawFree(cur);
+    if (q < 1) raf = requestAnimationFrame(step); else { free.push(cur); drawFree(); }
   };
-  raf = requestAnimationFrame(tick);
+  raf = requestAnimationFrame(step);
 }
 function render(i) {
   if (i === fi) return drawFree();
