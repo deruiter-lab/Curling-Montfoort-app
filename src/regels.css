@@ -105,3 +105,6 @@ details[open] summary::after{content:"－"}
 .rule{scroll-margin-top:96px}
 #v-regels .rule{scroll-margin-top:100px}
 
+
+.goalsvg{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 4px}
+#v-regels .goal .rh h3{margin:0}

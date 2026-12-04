@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.019 | 4 dec 2026 | Complete spelregels: kaart 'Doel van het spel' bovenaan, met dezelfde huis-tekening als de snelstart (telt / telt niet) |
 | 1.018 | 4 dec 2026 | Snelstart-regels: eerste kaartje 'Doel van het spel' (huis-tekening: telt / telt niet); roller-tekst noemt ook 'over de kop'. Ingesproken uitleg nog de oude versie |
 | 1.017 | 4 dec 2026 | Veiligheid: 'Drankje weg voordat je gooit' toegevoegd (complete spelregels en snelstart-kaartje) |
 | 1.016 | 4 dec 2026 | Spelregels: 'Tijd om?' heet nu 'Speeltijd'; de regels staan als losse alinea's (Tijd om? / Nog tijd over? / Tijdrekken?) |
