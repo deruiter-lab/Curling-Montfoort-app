@@ -101,3 +101,4 @@ body.on-start main{padding-bottom:6px}
 .listen.on{background:var(--btn-line);color:light-dark(#fff,#06102c)}
 
 .bubble .listen{display:flex;margin-top:10px;min-height:38px;font-size:15px}
+#v-snel .snelbtn{width:100%;max-width:330px;justify-content:center;text-align:center;box-sizing:border-box}
