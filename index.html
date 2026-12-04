@@ -1476,9 +1476,10 @@ function throwFree() {
   if (free.length >= 8) { free = []; return drawFree(); }
   const c = free.length % 2 ? 'r' : 'g', p = landing();
   const dir = Math.random() < .5 ? -1 : 1, rot0 = Math.round(Math.random() * 180);
-  const S = { x: p.x * .25 - dir * 18, y: 150 }, len = Math.hypot(p.x - S.x, p.y - S.y);
+  const S = { x: p.x - dir * 4, y: 150 }, len = Math.hypot(p.x - S.x, p.y - S.y);
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) { free.push({ c, ...p, rot: rot0 }); return drawFree(); }
-  const at = e => ({ c, x: S.x + (p.x - S.x) * e + dir * 20 * Math.sin(Math.PI * e), y: S.y + (p.y - S.y) * e, rot: rot0 + dir * 140 * e });
+  // recht aanschuiven (hooguit een paar pixels curl); alleen het handvat draait mee
+  const at = e => ({ c, x: S.x + (p.x - S.x) * e, y: S.y + (p.y - S.y) * e, rot: rot0 + dir * 110 * e });
   const t0 = performance.now(), DUR = 900;
   let push = null; // { j, from, to, t0 }
   const step = now => {
