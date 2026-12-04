@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.032 | 4 dec 2026 | Nieuwe stenen en kunststof baan overal: snelstart-tekeningen (doel, om en om, tellen), doel in de complete spelregels, roller van bovenaf, en kleine stenen bij schema, scorehulp en knoppen |
 | 1.031 | 4 dec 2026 | 'Probeer het zelf': stenen schuiven recht aan (geen boog meer); alleen het handvat draait mee |
 | 1.030 | 4 dec 2026 | 'Probeer het zelf': realtime puntenbolletjes (+2 / +1) bij de stenen, naast het vinkje/kruisje; past zich direct aan bij elke nieuwe steen of als je sleept |
 | 1.029 | 4 dec 2026 | Nieuwe look: echte granieten stenen (40% groter, met handvat en schaduw) op een kunststof baan met zijranden; winnende stenen lichten op; 'Probeer het zelf': stenen draaien (curl) en botsen; dezelfde stenen in alle tekeningen |

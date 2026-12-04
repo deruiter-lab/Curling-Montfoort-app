@@ -116,3 +116,4 @@ body.on-start main{padding-bottom:6px}
 .listen{padding-left:8px}
 .welcome{display:grid;grid-template-rows:1fr 1fr auto}
 #v-start .choice{align-content:start}
+.mini,.sdot{width:18px;height:18px;vertical-align:-4px}
