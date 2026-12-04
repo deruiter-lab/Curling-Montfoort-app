@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.034 | 4 dec 2026 | Nieuwe ingesproken uitleg (versie 3): teksten van Jos, met klemtoon en pauzes; trekker en startplek bij Veilig |
 | 1.033 | 4 dec 2026 | Veiligheid: startplek glad door natte schoenzolen? Droogtrekken met de trekker (complete spelregels en snelstart-kaartje) |
 | 1.032 | 4 dec 2026 | Nieuwe stenen en kunststof baan overal: snelstart-tekeningen (doel, om en om, tellen), doel in de complete spelregels, roller van bovenaf, en kleine stenen bij schema, scorehulp en knoppen |
 | 1.031 | 4 dec 2026 | 'Probeer het zelf': stenen schuiven recht aan (geen boog meer); alleen het handvat draait mee |
