@@ -15,7 +15,7 @@ const SC = [
 ];
 let cur = 0, raf = 0, pos = [];
 const box = document.getElementById('sccards');
-box.innerHTML = SC.map((sc, i) => `<div class="qc sc" data-i="${i}"><div class="sc-title">${sc.t}</div><div class="ice"><svg class="hs" viewBox="-130 -135 260 290" role="img" aria-label="House met stenen"></svg></div><div class="result" aria-live="polite"></div></div>`).join('');
+box.innerHTML = SC.map((sc, i) => `<div class="qc sc" data-i="${i}"><div class="sc-title">${sc.t}</div><div class="ice"><svg class="hs" viewBox="-130 -135 260 290" role="img" aria-label="House met stenen"></svg></div><div class="result" aria-live="polite"></div>${sc.free ? '' : '<div class="sc-ctrl"><button class="sc-go" type="button"></button><button class="sc-all" type="button">Toon uitslag</button></div>'}</div>`).join('');
 const cards = [...box.children], svgs = cards.map(c => c.querySelector('svg')), ress = cards.map(c => c.querySelector('.result'));
 let svg = svgs[0];
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
@@ -73,35 +73,49 @@ function drawStones(st, showMeasure) {
   return r;
 }
 
-function finalState(i) {
-  svg = svgs[i]; const sc = SC[i];
-  if (sc.free) { drawStones(sc.s.map(s => ({ ...s })), true); ress[i].innerHTML = 'Sleep de stenen in het house; de telling verandert direct mee.'; }
-  else ress[i].innerHTML = resultText(drawStones(sc.s, true), sc);
+// per voorbeeld: hoeveel stenen zijn er al gegooid (0..8), en is de telling getoond
+const thrown = SC.map(() => 0), told = SC.map(() => false);
+const dot = c => `<span class="sdot ${c}"></span>`;
+function nowText(st) {
+  const r = score(st);
+  if (r.zero === 'geen') return 'Nog geen steen ligt voor meer dan de helft in de cirkel.';
+  if (r.zero) return 'Geel en rood liggen nu precies even ver van het midden.';
+  return `${nm(r.c)} ligt nu het dichtst bij het midden.`;
 }
-function play(i = cur) {
+function render(i) {
+  svg = svgs[i]; const sc = SC[i], res = ress[i];
+  if (sc.free) { drawStones(sc.s.map(s => ({ ...s })), true); res.innerHTML = 'Sleep de stenen in het huis; de telling verandert direct mee.'; return; }
+  const n = thrown[i], go = cards[i].querySelector('.sc-go'), all = cards[i].querySelector('.sc-all');
+  if (told[i]) { res.innerHTML = resultText(drawStones(sc.s, true), sc); }
+  else {
+    drawHouse(); sc.s.slice(0, n).forEach((s, k) => stone(s, k));
+    res.innerHTML = n === 0 ? 'Gooi de stenen één voor één, om en om: geel begint. Of tik op <b>Toon uitslag</b>.'
+      : `Steen ${n} van 8 ${dot(sc.s[n - 1].c)} ligt er. ${nowText(sc.s.slice(0, n))}`;
+  }
+  const next = sc.s[n];
+  go.innerHTML = told[i] ? '↻ Opnieuw' : n < 8 ? `${dot(next.c)} Gooi steen ${n + 1} van 8` : 'Tel de punten';
+  all.hidden = told[i];
+}
+function throwStone(i) {
   cancelAnimationFrame(raf);
-  if (cur !== i) finalState(cur);
-  cur = i; svg = svgs[i];
-  const sc = SC[i], res = ress[i];
-  document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
-  pos = sc.s.map(s => ({ ...s }));
-  if (sc.free) { drawStones(pos, true); res.innerHTML = 'Sleep de stenen in het house; de telling verandert direct mee.'; return; }
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { res.innerHTML = resultText(drawStones(pos, true), sc); return; }
-  res.innerHTML = 'Kijk mee: de stenen worden om en om gegooid…';
-  const t0 = performance.now(), STEP = 380, DUR = 650;
+  const sc = SC[i];
+  if (told[i]) { thrown[i] = 0; told[i] = false; return render(i); }
+  if (thrown[i] >= 8) { told[i] = true; return render(i); }
+  const k = thrown[i], s = sc.s[k];
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { thrown[i]++; if (thrown[i] === 8) told[i] = true; return render(i); }
+  const t0 = performance.now(), DUR = 520;
   const tick = now => {
     svg = svgs[i];
-    const t = now - t0;
-    const frame = sc.s.map((s, k) => {
-      const p = Math.min(1, Math.max(0, (t - k * STEP) / DUR)), e = 1 - (1 - p) ** 3;
-      return p <= 0 ? null : { c: s.c, x: s.x * e, y: 150 + (s.y - 150) * e };
-    }).filter(Boolean);
-    drawHouse(); frame.forEach((s, k) => stone(s, k));
-    if (t < (sc.s.length - 1) * STEP + DUR + 250) raf = requestAnimationFrame(tick);
-    else res.innerHTML = resultText(drawStones(pos, true), sc);
+    const p = Math.min(1, (now - t0) / DUR), e = 1 - (1 - p) ** 3;
+    drawHouse(); sc.s.slice(0, k).forEach((q, m) => stone(q, m));
+    stone({ c: s.c, x: s.x * e, y: 150 + (s.y - 150) * e }, k);
+    if (p < 1) raf = requestAnimationFrame(tick);
+    else { thrown[i]++; if (thrown[i] === 8) { render(i); setTimeout(() => { if (thrown[i] === 8 && !told[i]) { told[i] = true; render(i); } }, 700); } else render(i); }
   };
   raf = requestAnimationFrame(tick);
 }
+function showAll(i) { cancelAnimationFrame(raf); thrown[i] = 8; told[i] = true; render(i); }
+cards.forEach((c, i) => { const go = c.querySelector('.sc-go'); if (!go) return; go.onclick = () => throwStone(i); c.querySelector('.sc-all').onclick = () => showAll(i); });
 function liveText() { return resultText(score(pos), {}); }
 
 // slepen in "probeer zelf" (laatste kaart)
@@ -111,7 +125,7 @@ const pt = e => { const m = fsvg.getScreenCTM().inverse(), p = new DOMPoint(e.cl
 fsvg.parentNode.classList.add('nodrag');
 fsvg.addEventListener('pointerdown', e => {
   const g = e.target.closest('.stone'); if (!g) return;
-  if (cur !== fi) { cur = fi; pos = SC[fi].s.map(s => ({ ...s })); }
+  if (!pos.length || pos.fi !== fi) { pos = SC[fi].s.map(s => ({ ...s })); pos.fi = fi; }
   drag = +g.dataset.i; fsvg.setPointerCapture(e.pointerId); e.preventDefault();
 });
 fsvg.addEventListener('pointermove', e => {
@@ -125,12 +139,11 @@ fsvg.addEventListener('pointerup', end); fsvg.addEventListener('pointercancel', 
 // swipen tussen voorbeelden, zoals de snelstart-kaartjes
 const active = () => Math.max(0, Math.min(cards.length - 1, Math.round(box.scrollLeft / (cards[0].offsetWidth + 12))));
 let st = 0;
-box.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { const i = active(); if (i !== cur && !started) cur = i; if (i !== cur && started) play(i); else document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join(''); }, 140); }, { passive: true });
+box.addEventListener('scroll', () => { clearTimeout(st); st = setTimeout(() => { cur = active(); document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === cur ? 'on' : ''}"></i>`).join(''); }, 140); }, { passive: true });
 window.cmSwooshWatch && window.cmSwooshWatch(box);
 const goTo = i => box.scrollTo({ left: cards[i].offsetLeft - box.offsetLeft - (box.clientWidth - cards[i].offsetWidth) / 2, behavior: 'smooth' });
 document.getElementById('sc-prev').onclick = () => { window.cmSwooshNow(box, 'prev'); goTo(Math.max(0, active() - 1)); };
 document.getElementById('sc-next').onclick = () => { window.cmSwooshNow(box, 'next'); goTo(Math.min(cards.length - 1, active() + 1)); };
-document.getElementById('sc-play').onclick = () => play(active());
 
 // werpen: schuiven vs roller
 document.getElementById('th-play').onclick = () => {
@@ -147,10 +160,6 @@ document.getElementById('th-play').onclick = () => {
 { const tb = document.querySelector('.throws'); let done = false;
   new IntersectionObserver(es => { if (!done && es.some(x => x.isIntersecting)) { done = true; tb.classList.add('play'); } }, { threshold: .4 }).observe(tb); }
 
-// start de animatie zodra de telling in beeld komt
-let started = false;
-SC.forEach((_, i) => finalState(i));
+SC.forEach((_, i) => render(i));
 document.getElementById('sc-dots').innerHTML = SC.map((_, k) => `<i class="${k === 0 ? 'on' : ''}"></i>`).join('');
-const io = new IntersectionObserver(es => { if (!started && es.some(x => x.isIntersecting)) { started = true; play(active()); } }, { threshold: .3 });
-io.observe(box);
 }

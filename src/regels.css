@@ -108,3 +108,10 @@ details[open] summary::after{content:"－"}
 
 .goalsvg{display:block;width:100%;max-width:420px;height:auto;margin:10px auto 4px}
 #v-regels .goal .rh h3{margin:0}
+
+.sc-ctrl{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.sc-ctrl button{min-height:44px;display:inline-flex;align-items:center;gap:8px}
+.sc-ctrl .sc-go{flex:1 1 auto;justify-content:center}
+.sdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid #6b7186;vertical-align:-2px;flex:none}
+.sdot.g{background:#F2B705}.sdot.r{background:#E41B23}
+.qc.sc .result{height:auto;min-height:96px}
