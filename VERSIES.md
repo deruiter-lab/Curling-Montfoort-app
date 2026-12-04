@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.028 | 4 dec 2026 | Complete spelregels: bij openen is altijd het eerste vakje (Veilig) geselecteerd |
 | 1.027 | 4 dec 2026 | Telling: voorbeelden 1-7 tonen direct de eindstand; laatste kaart 'Probeer het zelf' begint met een lege baan, je gooit steen voor steen en ziet per steen of hij meetelt (✓/×); daarna slepen |
 | 1.026 | 4 dec 2026 | Telling-voorbeelden: geen automatische animatie meer; begint met een leeg huis, de gebruiker gooit zelf steen voor steen (met tussenstand) of tikt op 'Toon uitslag' |
 | 1.025 | 4 dec 2026 | Openingsscherm: 'Voor de spelleider' weggehaald bij Toernooi starten; beide keuzeknoppen altijd even hoog |
