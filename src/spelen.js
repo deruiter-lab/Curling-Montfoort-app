@@ -12,11 +12,20 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   dots();
 }
 
+// ---------- welkom voorlezen op het openingsscherm ----------
+{
+  const btn = $('#welkom-luister'), a = new Audio('audio/start-welkom.mp3'); a.preload = 'none';
+  const set = on => { btn.classList.toggle('on', on); btn.textContent = on ? '■ Stop' : '▶ Luister'; };
+  btn.onclick = e => { e.stopPropagation(); if (!a.paused) { a.pause(); a.currentTime = 0; set(false); } else { a.play().then(() => set(true)).catch(() => set(false)); } };
+  a.addEventListener('ended', () => set(false));
+  window.addEventListener('hashchange', () => { if (!a.paused) { a.pause(); a.currentTime = 0; set(false); } });
+}
+
 // ---------- voorlezen door de spelleider (Azure-stem Fenna) ----------
 {
-  // fragment -> kaartje (index in #qcards). Kaartje 0 'Doel van het spel' heeft nog geen ingesproken fragment.
-  const SEG = [['0-intro', 0], ['1-veilig', 1], ['2-schuiven', 2], ['3-omenom', 3], ['4-dichtstbij', 4], ['5-tellen', 5], ['6-afsluiting', 5]];
-  const SPEAK = new Set([1, 2, 3, 4, 5]); // fragmenten die over één kaartje gaan
+  // fragment -> kaartje (index in #qcards); ingesproken versie 2 (4-12-2026)
+  const SEG = [['0-intro', 0], ['1-doel', 0], ['2-veilig', 1], ['3-schuiven', 2], ['4-omenom', 3], ['5-dichtstbij', 4], ['6-tellen', 5], ['7-afsluiting', 5]];
+  const SPEAK = new Set([1, 2, 3, 4, 5, 6]); // fragmenten die over één kaartje gaan
   const box = $('#qcards'), cards = [...box.children], allBtn = $('#q-all');
   const audio = new Audio(); audio.preload = 'none';
   let seq = null, cur = -1;
@@ -37,7 +46,7 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   };
   const mark = () => {
     cards.forEach((c, k) => c.classList.toggle('speaking', SPEAK.has(cur) && k === SEG[cur][1]));
-    document.querySelectorAll('.listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.textContent = on ? '■ Stop' : '▶ Luister'; });
+    document.querySelectorAll('.qc .listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.textContent = on ? '■ Stop' : '▶ Luister'; });
     allBtn.textContent = seq ? '■ Stop met uitleggen' : '▶ Laat de spelleider het uitleggen';
   };
   const stop = () => { audio.pause(); seq = null; cur = -1; mark(); };
@@ -49,7 +58,7 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   audio.addEventListener('playing', mark);
   audio.addEventListener('ended', () => { if (seq && cur < SEG.length - 1) setTimeout(() => seq && play(cur + 1), 450); else stop(); });
   allBtn.onclick = () => { if (seq) return stop(); seq = true; play(0); };
-  document.querySelectorAll('.listen').forEach(b => b.onclick = () => { const i = +b.dataset.seg; if (cur === i && !audio.paused) return stop(); seq = null; play(i); });
+  document.querySelectorAll('.qc .listen').forEach(b => b.onclick = () => { const i = +b.dataset.seg; if (cur === i && !audio.paused) return stop(); seq = null; play(i); });
   // alleen echt zelf swipen stopt het meeschuiven, een tikje niet
   box.addEventListener('touchmove', () => { if (seq) { seq = null; anim++; box.style.scrollSnapType = ''; mark(); } }, { passive: true });
   window.addEventListener('hashchange', () => { if (view() !== 'snel') stop(); });

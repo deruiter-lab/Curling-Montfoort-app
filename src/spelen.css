@@ -99,3 +99,5 @@ body.on-start main{padding-bottom:6px}
 .qc .listen{margin-top:auto;align-self:flex-start;min-height:40px;font-size:15px}
 .qc.speaking{border-color:var(--red);box-shadow:0 0 0 2px var(--red) inset}
 .listen.on{background:var(--btn-line);color:light-dark(#fff,#06102c)}
+
+.bubble .listen{display:flex;margin-top:10px;min-height:38px;font-size:15px}
