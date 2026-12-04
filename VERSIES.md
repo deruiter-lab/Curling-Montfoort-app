@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.018 | 4 dec 2026 | Snelstart-regels: eerste kaartje 'Doel van het spel' (huis-tekening: telt / telt niet); roller-tekst noemt ook 'over de kop'. Ingesproken uitleg nog de oude versie |
 | 1.017 | 4 dec 2026 | Veiligheid: 'Drankje weg voordat je gooit' toegevoegd (complete spelregels en snelstart-kaartje) |
 | 1.016 | 4 dec 2026 | Spelregels: 'Tijd om?' heet nu 'Speeltijd'; de regels staan als losse alinea's (Tijd om? / Nog tijd over? / Tijdrekken?) |
 | 1.015 | 4 dec 2026 | Spelregels, Tijd: nog tijd na de laatste steen = nieuwe beurt; bij vermoeden van tijdrekken kan de spelleider alsnog een nieuwe beurt laten gooien |
