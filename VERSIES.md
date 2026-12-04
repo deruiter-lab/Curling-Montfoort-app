@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.017 | 4 dec 2026 | Veiligheid: 'Drankje weg voordat je gooit' toegevoegd (complete spelregels en snelstart-kaartje) |
 | 1.016 | 4 dec 2026 | Spelregels: 'Tijd om?' heet nu 'Speeltijd'; de regels staan als losse alinea's (Tijd om? / Nog tijd over? / Tijdrekken?) |
 | 1.015 | 4 dec 2026 | Spelregels, Tijd: nog tijd na de laatste steen = nieuwe beurt; bij vermoeden van tijdrekken kan de spelleider alsnog een nieuwe beurt laten gooien |
 | 1.014 | 4 dec 2026 | Startscherm: spelleider iets kleiner en lager, zodat bovenlichaam en handen beter te zien zijn |
