@@ -114,3 +114,5 @@ body.on-start main{padding-bottom:6px}
 #q-all .spk{width:28px;height:28px;padding:5px;border-radius:50%;background:#fff;color:#E41B23;box-sizing:border-box}
 #q-all.on{background:#E41B23;color:#fff}
 .listen{padding-left:8px}
+.welcome{display:grid;grid-template-rows:1fr 1fr auto}
+#v-start .choice{align-content:start}

@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.025 | 4 dec 2026 | Openingsscherm: 'Voor de spelleider' weggehaald bij Toernooi starten; beide keuzeknoppen altijd even hoog |
 | 1.024 | 4 dec 2026 | Audioknoppen met luidspreker-icoon in een rondje (pulseren tijdens afspelen); rode knoppen in de snelstart even breed als de knop met de langste tekst |
 | 1.023 | 4 dec 2026 | Snelstart: de twee rode knoppen zijn even breed |
 | 1.022 | 4 dec 2026 | Snelstart: knoppen 'Laat de spelleider het uitleggen' en 'Naar de complete spelregels' links uitgelijnd |
