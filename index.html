@@ -476,7 +476,7 @@ body.on-start main{padding-bottom:6px}
       <p class="hint">Scheid de namen met een komma of zet ze onder elkaar. Leeg laten mag: dan heten ze Speler 1, Speler 2, enzovoort.</p>
       <label class="l">Banen</label>
       <div class="seg" id="lanes">
-        <button data-l="1"><span class="dot d-blauw"></span>1 baan</button>
+        <button data-l="1">1 baan</button>
         <button data-l="2"><span class="dot d-blauw"></span><span class="dot d-rood"></span>2 banen</button>
       </div>
       <label class="l">Huurtijd</label>
@@ -897,6 +897,7 @@ function renderSchema() {
     return `<span class="nm">${esc(pl.teams[r[side]].name)}</span>`;
   };
   let fin = 0;
+  const een = S.lanes === 1 || v.lanesUsed < 2; // één baan: welke kleur bepaalt de verhuurder
   const rows = pl.slots.map((sl, i) => {
     const s = t0 + i * (v.dur + v.w);
     const ph = sl[0].phase === 'final' ? `Finaleronde ${++fin}` : pl.mode === 'hussel' ? `Speelronde ${i + 1}` : `Ronde ${i + 1}`;
@@ -904,7 +905,7 @@ function renderSchema() {
       const open = pl.mode === 'hussel' || resolved(pl, g).geel != null;
       const fl = g.phase === 'final' ? `<div class="phase" style="padding:6px 12px 0">Om plaats ${2 * g.rank - 1} en ${2 * g.rank}</div>` : '';
       const win = done(g) ? (g.sg > g.sr ? 'geel' : g.sr > g.sg ? 'rood' : '') : '';
-      return `<div class="game"><div class="lane ${g.lane}">${laneName(g.lane)}</div>${fl}
+      return `<div class="game">${een ? '' : `<div class="lane ${g.lane}">${laneName(g.lane)}</div>`}${fl}
         <div class="side ${win === 'geel' ? 'win' : ''}"><span class="stone s-geel" title="Geel"></span>${name(g, 'geel')}<input data-g="${g.id}" data-s="sg" inputmode="numeric" type="number" min="0" max="99" aria-label="Score geel" value="${g.sg ?? ''}" ${open ? '' : 'disabled'}></div>
         <div class="side ${win === 'rood' ? 'win' : ''}"><span class="stone s-rood" title="Rood"></span>${name(g, 'rood')}<input data-g="${g.id}" data-s="sr" inputmode="numeric" type="number" min="0" max="99" aria-label="Score rood" value="${g.sr ?? ''}" ${open ? '' : 'disabled'}></div>${open ? `<button class="help" data-help="${g.id}">Scorehulp voor deze wedstrijd</button>` : ''}</div>`;
     }).join('')}</div></div></div>`;
