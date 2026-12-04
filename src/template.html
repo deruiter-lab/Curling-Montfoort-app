@@ -156,11 +156,11 @@ tr.top1 td.pl{color:var(--red)}
         <button data-l="1">1 baan</button>
         <button data-l="2"><span class="dot d-blauw"></span><span class="dot d-rood"></span>2 banen</button>
       </div>
-      <label class="l">Huurtijd</label>
+      <label class="l">Toernooiduur</label>
       <div class="seg" id="mins">
         <button data-m="60">1 uur</button><button data-m="90">1½ uur</button><button data-m="120">2 uur</button><button data-m="150">2½ uur</button><button data-m="180">3 uur</button>
       </div>
-      <label class="l" for="start">Starttijd baanhuur</label>
+      <label class="l" for="start">Starttijd toernooi</label>
       <input id="start" type="time">
       <p class="hint">Eerst 5 minuten uitleg. Wisseltijd 5 minuten, automatisch korter (minimaal 2) als de wedstrijden anders onder de 10 minuten komen. Wedstrijden duren maximaal 25 minuten.</p>
     </div>
@@ -204,7 +204,7 @@ function renderOpzet() {
   if (p < 4) { box.innerHTML = `<div class="card empty">Met minder dan 4 spelers is er geen toernooi mogelijk. Gebruik de spelregels en speel vrij.</div>`; return; }
   if (p > CM.MAXP) { box.innerHTML = `<div class="card empty">Maximaal ${CM.MAXP} spelers (8 teams van 5).</div>`; return; }
   const vs = CM.variants(p, S.lanes, S.mins);
-  if (!vs.length) { box.innerHTML = `<div class="card empty">Geen passende opzet voor ${p} spelers op ${S.lanes} baan in ${S.mins} minuten.${S.lanes === 1 ? ' Kies 2 banen of meer huurtijd.' : ' Kies meer huurtijd.'}</div>`; return; }
+  if (!vs.length) { box.innerHTML = `<div class="card empty">Geen passende opzet voor ${p} spelers op ${S.lanes} baan in ${S.mins} minuten.${S.lanes === 1 ? ' Kies 2 banen of een langere toernooiduur.' : ' Kies een langere toernooiduur.'}</div>`; return; }
   const main = vs.filter(v => v.kind !== 'hussel' || v.N === 2).slice(0, 3);
   const hus = vs.find(v => v.kind === 'hussel' && !main.includes(v));
   const list = hus ? [...main, hus] : main;

@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.012 | 4 dec 2026 | Opzet: 'Huurtijd' heet nu 'Toernooiduur' en 'Starttijd baanhuur' heet 'Starttijd toernooi' |
 | 1.011 | 4 dec 2026 | Bij 1 baan geen baankleur meer: geen stip op de knop en geen baanlabel in het schema (de verhuurder bepaalt welke baan) |
 | 1.010 | 3 dec 2026 | Kaart 'Doel van het spel' weer weggehaald (komt later terug) |
 | 1.009 | 3 dec 2026 | Complete spelregels: kaart 'Doel van het spel' bovenaan (meer dan de helft binnen de buitenste blauwe cirkel, dichtst bij het midden wint) |
