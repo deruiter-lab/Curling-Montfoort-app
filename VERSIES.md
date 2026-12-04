@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.022 | 4 dec 2026 | Snelstart: knoppen 'Laat de spelleider het uitleggen' en 'Naar de complete spelregels' links uitgelijnd |
 | 1.021 | 4 dec 2026 | Nieuwe ingesproken uitleg (versie 2): welkom op het openingsscherm (knop 'Luister'), korte intro, nieuw fragment 'Doel van het spel' en aangepaste teksten (drankje, over de kop, roller, nog tijd over) |
 | 1.020 | 4 dec 2026 | Startscherm: onder Speluitleg staat nu 'De regels in het kort.' (ook in de deelbeschrijving) |
 | 1.019 | 4 dec 2026 | Complete spelregels: kaart 'Doel van het spel' bovenaan, met dezelfde huis-tekening als de snelstart (telt / telt niet) |
