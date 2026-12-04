@@ -11,11 +11,11 @@ const SC = [
   { t: 'Steen op de rand: telt hij mee?', s: [Y(50, 60), Rd(-30, 85), Y(-115, -30), Rd(110, -60), Y(0, -95), Rd(-99, 25), Y(-90, -95), Rd(60, 105)], edge: true },
   { t: 'Precies even ver: nulscore', s: [Y(0, 70), Rd(0, -70), Y(100, 80), Rd(-100, -80), Y(-105, 60), Rd(105, -50), Y(30, 0), Rd(-30, 0)] },
   { t: 'Geen steen in de cirkel: nulscore', s: [Y(0, -118), Rd(115, -20), Y(-112, 30), Rd(-95, -82), Y(96, 86), Rd(42, 112), Y(-62, 106), Rd(82, -96)] },
-  { t: 'Probeer het zelf: sleep de stenen', s: [-105, -75, -45, -15, 15, 45, 75, 105].map((x, i) => ({ c: i % 2 ? 'r' : 'g', x, y: 132 })), free: true }
+  { t: 'Probeer het zelf: gooi de stenen', s: [], free: true }
 ];
 let cur = 0, raf = 0, pos = [];
 const box = document.getElementById('sccards');
-box.innerHTML = SC.map((sc, i) => `<div class="qc sc" data-i="${i}"><div class="sc-title">${sc.t}</div><div class="ice"><svg class="hs" viewBox="-130 -135 260 290" role="img" aria-label="House met stenen"></svg></div><div class="result" aria-live="polite"></div>${sc.free ? '' : '<div class="sc-ctrl"><button class="sc-go" type="button"></button><button class="sc-all" type="button">Toon uitslag</button></div>'}</div>`).join('');
+box.innerHTML = SC.map((sc, i) => `<div class="qc sc" data-i="${i}"><div class="sc-title">${sc.t}</div><div class="ice"><svg class="hs" viewBox="-130 -135 260 290" role="img" aria-label="House met stenen"></svg></div><div class="result" aria-live="polite"></div>${sc.free ? '<div class="sc-ctrl"><button class="sc-go" type="button"></button></div>' : ''}</div>`).join('');
 const cards = [...box.children], svgs = cards.map(c => c.querySelector('svg')), ress = cards.map(c => c.querySelector('.result'));
 let svg = svgs[0];
 const el = (n, a, p) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); (p || svg).appendChild(e); return e; };
@@ -64,7 +64,9 @@ function drawStones(st, showMeasure) {
       void breaker;
     });
   }
-  st.forEach((s, i) => stone(s, i, svg === svgs[SC.findIndex(x => x.free)] ? 'drag' : (showMeasure && !valid.has(i) ? 'out' : '')));
+  const isFree = svg === svgs[SC.findIndex(x => x.free)];
+  st.forEach((s, i) => stone(s, i, (isFree ? 'drag ' : '') + (showMeasure && !valid.has(i) ? 'out' : '')));
+  if (isFree) st.forEach(s => { if (!valid.has(st.indexOf(s))) badge(s); });
   if (showMeasure && !r.zero) r.v.slice(0, r.n + 1).forEach((s, k) => {
     const lx = s.x + (s.x >= 0 ? 17 : -17), ly = s.y - 15;
     el('circle', { cx: lx, cy: ly, r: 7, fill: k < r.n ? '#001A5E' : '#fff', stroke: '#001A5E', 'stroke-width': 1.2 });
@@ -73,65 +75,76 @@ function drawStones(st, showMeasure) {
   return r;
 }
 
-// per voorbeeld: hoeveel stenen zijn er al gegooid (0..8), en is de telling getoond
-const thrown = SC.map(() => 0), told = SC.map(() => false);
+// voorbeelden 1-7: direct de eindstand met telling. Laatste kaart: zelf gooien, steen voor steen.
 const dot = c => `<span class="sdot ${c}"></span>`;
+const fi = SC.findIndex(s => s.free);
+let free = [];          // gegooide stenen op de laatste kaart
 function nowText(st) {
   const r = score(st);
-  if (r.zero === 'geen') return 'Nog geen steen ligt voor meer dan de helft in de cirkel.';
+  if (r.zero === 'geen') return 'Nog geen steen telt mee.';
   if (r.zero) return 'Geel en rood liggen nu precies even ver van het midden.';
   return `${nm(r.c)} ligt nu het dichtst bij het midden.`;
 }
-function render(i) {
-  svg = svgs[i]; const sc = SC[i], res = ress[i];
-  if (sc.free) { drawStones(sc.s.map(s => ({ ...s })), true); res.innerHTML = 'Sleep de stenen in het huis; de telling verandert direct mee.'; return; }
-  const n = thrown[i], go = cards[i].querySelector('.sc-go'), all = cards[i].querySelector('.sc-all');
-  if (told[i]) { res.innerHTML = resultText(drawStones(sc.s, true), sc); }
-  else {
-    drawHouse(); sc.s.slice(0, n).forEach((s, k) => stone(s, k));
-    res.innerHTML = n === 0 ? 'Gooi de stenen één voor één, om en om: geel begint. Of tik op <b>Toon uitslag</b>.'
-      : `Steen ${n} van 8 ${dot(sc.s[n - 1].c)} ligt er. ${nowText(sc.s.slice(0, n))}`;
+// willekeurige landingsplek: soms in het huis, soms ernaast; niet bovenop een andere steen
+function landing() {
+  for (let t = 0; t < 60; t++) {
+    const a = Math.random() * Math.PI * 2, d = Math.sqrt(Math.random()) * 128;
+    const p = { x: Math.round(Math.cos(a) * d), y: Math.round(Math.sin(a) * d * .95) };
+    if (Math.abs(p.x) > 118 || p.y < -122 || p.y > 128) continue;
+    if (free.every(s => Math.hypot(s.x - p.x, s.y - p.y) > 2 * SR + 2)) return p;
   }
-  const next = sc.s[n];
-  go.innerHTML = told[i] ? '↻ Opnieuw' : n < 8 ? `${dot(next.c)} Gooi steen ${n + 1} van 8` : 'Tel de punten';
-  all.hidden = told[i];
+  return { x: 0, y: 120 };
 }
-function throwStone(i) {
+function badge(s) {
+  const ok = Math.hypot(s.x, s.y) <= R, bx = s.x + 11, by = s.y - 11;
+  el('circle', { cx: bx, cy: by, r: 6.5, fill: ok ? '#2E7D32' : '#fff', stroke: ok ? '#fff' : '#9aa1b5', 'stroke-width': 1.2 });
+  const t = el('text', { x: bx, y: by, class: 'lbl', fill: ok ? '#fff' : '#6b7186' }); t.textContent = ok ? '✓' : '×';
+}
+function drawFree(anim) {
+  svg = svgs[fi];
+  if (free.length === 8 && !anim) { ress[fi].innerHTML = resultText(drawStones(free, true), {}) + ' <span class="hint2">Sleep een steen om te zien wat er verandert.</span>'; }
+  else {
+    drawHouse();
+    free.forEach((s, k) => { stone(s, k, 'drag' + (Math.hypot(s.x, s.y) <= R ? '' : ' out')); badge(s); });
+    if (anim) stone(anim, free.length);
+    const n = free.length, last = free[n - 1];
+    ress[fi].innerHTML = n === 0 ? 'Een lege baan. Gooi de stenen één voor één, om en om: geel begint.'
+      : `Steen ${n} van 8 ${dot(last.c)} ${Math.hypot(last.x, last.y) <= R ? '<b class="ok">telt mee</b>: hij ligt voor meer dan de helft in de cirkel.' : '<b class="no">telt niet mee</b>: hij ligt niet voor meer dan de helft in de cirkel.'} ${nowText(free)}`;
+  }
+  const go = cards[fi].querySelector('.sc-go'), n = free.length;
+  go.innerHTML = n < 8 ? `${dot(n % 2 ? 'r' : 'g')} Gooi steen ${n + 1} van 8` : '↻ Opnieuw';
+}
+function throwFree() {
   cancelAnimationFrame(raf);
-  const sc = SC[i];
-  if (told[i]) { thrown[i] = 0; told[i] = false; return render(i); }
-  if (thrown[i] >= 8) { told[i] = true; return render(i); }
-  const k = thrown[i], s = sc.s[k];
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { thrown[i]++; if (thrown[i] === 8) told[i] = true; return render(i); }
-  const t0 = performance.now(), DUR = 520;
+  if (free.length >= 8) { free = []; return drawFree(); }
+  const c = free.length % 2 ? 'r' : 'g', p = landing();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) { free.push({ c, ...p }); return drawFree(); }
+  const t0 = performance.now(), DUR = 480;
   const tick = now => {
-    svg = svgs[i];
-    const p = Math.min(1, (now - t0) / DUR), e = 1 - (1 - p) ** 3;
-    drawHouse(); sc.s.slice(0, k).forEach((q, m) => stone(q, m));
-    stone({ c: s.c, x: s.x * e, y: 150 + (s.y - 150) * e }, k);
-    if (p < 1) raf = requestAnimationFrame(tick);
-    else { thrown[i]++; if (thrown[i] === 8) { render(i); setTimeout(() => { if (thrown[i] === 8 && !told[i]) { told[i] = true; render(i); } }, 700); } else render(i); }
+    const q = Math.min(1, (now - t0) / DUR), e = 1 - (1 - q) ** 3;
+    drawFree({ c, x: p.x * e, y: 150 + (p.y - 150) * e });
+    if (q < 1) raf = requestAnimationFrame(tick); else { free.push({ c, ...p }); drawFree(); }
   };
   raf = requestAnimationFrame(tick);
 }
-function showAll(i) { cancelAnimationFrame(raf); thrown[i] = 8; told[i] = true; render(i); }
-cards.forEach((c, i) => { const go = c.querySelector('.sc-go'); if (!go) return; go.onclick = () => throwStone(i); c.querySelector('.sc-all').onclick = () => showAll(i); });
-function liveText() { return resultText(score(pos), {}); }
+function render(i) {
+  if (i === fi) return drawFree();
+  svg = svgs[i]; ress[i].innerHTML = resultText(drawStones(SC[i].s, true), SC[i]);
+}
+cards[fi].querySelector('.sc-go').onclick = throwFree;
 
-// slepen in "probeer zelf" (laatste kaart)
+// slepen op de laatste kaart: gegooide stenen kun je verschuiven, de telling loopt mee
 let drag = null;
-const fi = SC.findIndex(s => s.free), fsvg = svgs[fi];
+const fsvg = svgs[fi];
 const pt = e => { const m = fsvg.getScreenCTM().inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return { x: Math.max(-120, Math.min(120, p.x)), y: Math.max(-125, Math.min(142, p.y)) }; };
 fsvg.parentNode.classList.add('nodrag');
 fsvg.addEventListener('pointerdown', e => {
-  const g = e.target.closest('.stone'); if (!g) return;
-  if (!pos.length || pos.fi !== fi) { pos = SC[fi].s.map(s => ({ ...s })); pos.fi = fi; }
+  const g = e.target.closest('.stone'); if (!g || g.dataset.i == null || +g.dataset.i >= free.length) return;
   drag = +g.dataset.i; fsvg.setPointerCapture(e.pointerId); e.preventDefault();
 });
 fsvg.addEventListener('pointermove', e => {
   if (drag == null) return;
-  svg = fsvg; const p = pt(e); pos[drag].x = p.x; pos[drag].y = p.y;
-  drawStones(pos, true); ress[fi].innerHTML = liveText();
+  const p = pt(e); free[drag].x = p.x; free[drag].y = p.y; drawFree();
 });
 const end = () => { drag = null; };
 fsvg.addEventListener('pointerup', end); fsvg.addEventListener('pointercancel', end);

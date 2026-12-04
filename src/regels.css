@@ -114,4 +114,5 @@ details[open] summary::after{content:"－"}
 .sc-ctrl .sc-go{flex:1 1 auto;justify-content:center}
 .sdot{display:inline-block;width:14px;height:14px;border-radius:50%;border:2.5px solid #6b7186;vertical-align:-2px;flex:none}
 .sdot.g{background:#F2B705}.sdot.r{background:#E41B23}
-.qc.sc .result{height:auto;min-height:96px}
+.qc.sc .result{height:auto;min-height:132px}
+.result b.ok{color:#2E7D32}.result b.no{color:#8a91a5}.result .hint2{display:block;margin-top:4px;color:var(--mute);font-size:14px}
