@@ -12,10 +12,13 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   dots();
 }
 
+const SPK = '<svg class="spk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h3l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>', STP = '<svg class="spk" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>';
+const lbl = (icon, t) => icon + '<span>' + t + '</span>';
+
 // ---------- welkom voorlezen op het openingsscherm ----------
 {
   const btn = $('#welkom-luister'), a = new Audio('audio/start-welkom.mp3'); a.preload = 'none';
-  const set = on => { btn.classList.toggle('on', on); btn.textContent = on ? '■ Stop' : '▶ Luister'; };
+  const set = on => { btn.classList.toggle('on', on); btn.innerHTML = on ? lbl(STP, 'Stop') : lbl(SPK, 'Luister'); };
   btn.onclick = e => { e.stopPropagation(); if (!a.paused) { a.pause(); a.currentTime = 0; set(false); } else { a.play().then(() => set(true)).catch(() => set(false)); } };
   a.addEventListener('ended', () => set(false));
   window.addEventListener('hashchange', () => { if (!a.paused) { a.pause(); a.currentTime = 0; set(false); } });
@@ -46,8 +49,8 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   };
   const mark = () => {
     cards.forEach((c, k) => c.classList.toggle('speaking', SPEAK.has(cur) && k === SEG[cur][1]));
-    document.querySelectorAll('.qc .listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.textContent = on ? '■ Stop' : '▶ Luister'; });
-    allBtn.textContent = seq ? '■ Stop met uitleggen' : '▶ Laat de spelleider het uitleggen';
+    document.querySelectorAll('.qc .listen').forEach(b => { const on = +b.dataset.seg === cur && !audio.paused; b.classList.toggle('on', on); b.innerHTML = on ? lbl(STP, 'Stop') : lbl(SPK, 'Luister'); });
+    allBtn.innerHTML = seq ? lbl(STP, 'Stop met uitleggen') : lbl(SPK, 'Laat de spelleider het uitleggen'); allBtn.classList.toggle('on', !!seq);
   };
   const stop = () => { audio.pause(); seq = null; cur = -1; mark(); };
   const play = i => {
@@ -62,6 +65,21 @@ document.querySelectorAll('.choice').forEach(b => b.onclick = () => { S.role = b
   // alleen echt zelf swipen stopt het meeschuiven, een tikje niet
   box.addEventListener('touchmove', () => { if (seq) { seq = null; anim++; box.style.scrollSnapType = ''; mark(); } }, { passive: true });
   window.addEventListener('hashchange', () => { if (view() !== 'snel') stop(); });
+}
+
+// ---------- rode knoppen in de snelstart even breed: de langste tekst bepaalt ----------
+{
+  const fit = () => {
+    const bs = [...document.querySelectorAll('#v-snel .snelbtn')];
+    if (!bs.length || !bs[0].offsetParent) return;
+    bs.forEach(b => b.style.width = '');
+    const w = Math.max(...bs.map(b => b.getBoundingClientRect().width));
+    bs.forEach(b => b.style.width = Math.ceil(w) + 'px');
+  };
+  window.addEventListener('hashchange', () => setTimeout(fit));
+  window.addEventListener('resize', fit);
+  document.fonts && document.fonts.ready.then(fit);
+  setTimeout(fit, 50);
 }
 
 // ---------- scorehulp ----------

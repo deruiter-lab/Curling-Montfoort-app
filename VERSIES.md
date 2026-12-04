@@ -10,6 +10,7 @@
 
 | Versie | Datum | Wat is er nieuw |
 |---|---|---|
+| 1.024 | 4 dec 2026 | Audioknoppen met luidspreker-icoon in een rondje (pulseren tijdens afspelen); rode knoppen in de snelstart even breed als de knop met de langste tekst |
 | 1.023 | 4 dec 2026 | Snelstart: de twee rode knoppen zijn even breed |
 | 1.022 | 4 dec 2026 | Snelstart: knoppen 'Laat de spelleider het uitleggen' en 'Naar de complete spelregels' links uitgelijnd |
 | 1.021 | 4 dec 2026 | Nieuwe ingesproken uitleg (versie 2): welkom op het openingsscherm (knop 'Luister'), korte intro, nieuw fragment 'Doel van het spel' en aangepaste teksten (drankje, over de kop, roller, nog tijd over) |
